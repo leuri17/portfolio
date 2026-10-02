@@ -1,5 +1,6 @@
 import './globals.css';
 
+import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { Toaster } from 'sonner';
@@ -29,6 +30,7 @@ export default function RootLayout({
           <main className="w-full max-w-5xl px-6">{children}</main>
           <Toaster position="top-center" theme="light" richColors={true} />
         </div>
+        <Analytics />
       </body>
     </html>
   );
