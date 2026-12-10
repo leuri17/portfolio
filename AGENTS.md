@@ -3,7 +3,7 @@
 Personal portfolio of Leuri Alonso, live at [leurialonso.dev](https://leurialonso.dev).
 
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (`base-maia` style, Base UI primitives, Hugeicons) · Framer Motion · pnpm.
-- **Hosting:** Vercel. `master` deploys to production. Every other pushed branch gets a preview deployment.
+- **Hosting:** Vercel. `main` deploys to production. Every other pushed branch gets a preview deployment.
 - **Static export:** `next.config.ts` sets `output: 'export'` and `images.unoptimized`. The site ships as plain HTML/CSS/JS.
 
 ## Repository Map
@@ -86,12 +86,12 @@ After completing a multi-step plan, before declaring work done:
 - **One thing at a time.** Do not bundle unrelated fixes, refactors, or "while I'm here" changes into a single commit or PR.
 - **Branch-per-item, PR-per-item.** One branch and one PR per plan item or issue. Don't cluster items into one PR even when they touch the same file — the user reviews them individually.
 - **Stay on the current branch by default** for related work. The branch name already encodes the scope; commit boundaries separate phases.
-- **Branch from `develop`, never work on `master`.** If the current branch is `develop` or `master`, create a new branch first. Use git-flow naming: `feat/<scope>`, `fix/<scope>`, `refactor/<scope>`, `chore/<scope>`, `docs/<scope>`.
-- **PRs target `develop`.** Releases go out as a `develop` → `master` PR, which the user opens and merges. Merging to `master` deploys to production.
+- **Branch from `main`, never work on it directly.** If the current branch is `main`, create a new branch first. Use git-flow naming: `feat/<scope>`, `fix/<scope>`, `refactor/<scope>`, `chore/<scope>`, `docs/<scope>`.
+- **PRs target `main`.** There is no `develop` branch. Merging to `main` deploys to production, so the Vercel preview of the PR is the place to check changes first.
 - **Follow the PR template.** Use `.github/pull_request_template.md`: fill in Description, tick the Type of change and Checklist boxes honestly, and add the Vercel preview URL for anything visual. Link the issue with `Closes #N` or `Refs #N` when there is one.
 - **Wait for user review before merging.** Create the PR, the user merges it. Never auto-merge.
 - **Update docs inline.** When a change affects how the project is built, run or deployed, update `README.md` in the same PR.
-- **No direct pushes to `master`.** Housekeeping (gitignore, AGENTS.md, docs) may go straight to `develop`. Everything else goes through a branch + PR.
+- **No direct pushes to `main`.** Every change, housekeeping included, goes through a branch + PR.
 - **Session state lives at `.slim/deepwork/<slug>.md`.** Make sure `.slim/` is gitignored before writing there. Never push it.
 - **Comments only when they earn it.** Default to no inline narration of what the code does — the code says that. Keep TS-Doc on exported components and helpers only where it documents non-obvious behavior. If something genuinely needs explaining, lift it into TS-Doc, not a comment above the line.
 - **Add shadcn/ui components through the CLI only.** Never hand-write or copy-paste `components/ui` primitives — generate with `pnpm dlx shadcn@latest add <component>` (it reads `components.json`) and customize only the generated file's className/props seams.
@@ -151,7 +151,7 @@ All four must pass. The Husky `pre-commit` hook runs lint, typecheck and format,
 - Do not commit debug prints, commented-out code, or dead code.
 - Do not bundle unrelated fixes into a single commit or PR.
 - Do not skip the pre-commit verification (typecheck, lint, build, format).
-- Do not auto-merge PRs or push to `master`.
+- Do not auto-merge PRs or push to `main`.
 - Do not push session notes or local state to the remote.
 - Do not edit generated output by hand (`.next/`, `out/`, `next-env.d.ts`).
 - Do not commit secrets or `.env*` files. Public values only, and ask before adding environment variables in Vercel.
