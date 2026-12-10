@@ -8,6 +8,7 @@ Describe the changes introduced in this pull request.
 - [ ] Bug fix
 - [ ] Refactor
 - [ ] Documentation
+- [ ] Dependencies / toolchain
 
 ## Checklist
 
