@@ -74,8 +74,11 @@ Examples of automated checks include:
 This repository follows **GitHub flow**.
 
 **main** → production-ready code  
-**feature/\*** → feature development  
-**bugfix/\*** → bug fixes
+**feat/\/\*** → features  
+**fix/\/\*** → bug fixes  
+**refactor/\/\*** → refactors  
+**chore/\/\*** → chores  
+**docs/\/\*** → documentation
 
 Pull requests are used to integrate new features into the **main** branch.
 
