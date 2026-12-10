@@ -71,14 +71,13 @@ Examples of automated checks include:
 
 ## Git Workflow
 
-This repository follows a **Git Flow–inspired workflow**.
+This repository follows **GitHub flow**.
 
 **main** → production-ready code  
-**develop** → integration branch  
 **feature/\*** → feature development  
 **bugfix/\*** → bug fixes
 
-Pull requests are used to integrate new features into the **develop** branch.
+Pull requests are used to integrate new features into the **main** branch.
 
 ---
 
