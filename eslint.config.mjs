@@ -3,14 +3,17 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 
 import prettier from 'eslint-config-prettier/flat';
-import importPlugin from 'eslint-plugin-import';
+import importPlugin from 'eslint-plugin-import-x';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
     plugins: {
-      import: importPlugin,
+      'import-x': importPlugin,
+    },
+    settings: {
+      'import-x/internal-regex': '^@/',
     },
     rules: {
       '@typescript-eslint/no-unused-vars': [
@@ -25,10 +28,10 @@ const eslintConfig = defineConfig([
           ignoreRestSiblings: true,
         },
       ],
-      'import/order': [
+      'import-x/order': [
         'warn',
         {
-          groups: ['builtin', 'external', 'internal'],
+          groups: ['builtin', 'external', 'internal', 'sibling', 'parent', 'index'],
           alphabetize: {
             order: 'asc',
           },
