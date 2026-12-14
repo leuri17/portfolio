@@ -28,7 +28,7 @@ export default function RootLayout({
       <body className="bg-background text-foreground antialiased">
         <div className="flex flex-col items-center">
           <main className="w-full max-w-5xl px-6">{children}</main>
-          <Toaster position="top-center" theme="light" richColors={true} />
+          <Toaster position="top-center" theme="dark" richColors={true} />
         </div>
         <Analytics />
       </body>
