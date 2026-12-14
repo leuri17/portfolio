@@ -1,10 +1,12 @@
 import { toast } from 'sonner';
 
+import { site } from '@/data/site';
+
 export { cn } from 'cn';
 
 export const copyEmail = async () => {
   try {
-    navigator.clipboard.writeText('leuri77@gmail.com');
+    navigator.clipboard.writeText(site.email);
     toast.success('Email copied successfully!');
   } catch (_err) {
     toast.error('Failed to copy email. Please try again.');

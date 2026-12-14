@@ -1,5 +1,7 @@
 import { GithubIcon, LinkedinIcon } from '@hugeicons/core-free-icons';
 
+import { site } from '@/data/site';
+
 import LinkButton from '../ui/LinkButton';
 
 type navLink = {
@@ -12,8 +14,8 @@ type navLink = {
 const navLinks: Array<navLink> = [
   { label: 'Projects', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'GitHub', href: 'https://github.com/leuri17', icon: GithubIcon, external: true },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/leuri17', icon: LinkedinIcon, external: true },
+  { label: 'GitHub', href: site.socials.github, icon: GithubIcon, external: true },
+  { label: 'LinkedIn', href: site.socials.linkedin, icon: LinkedinIcon, external: true },
 ];
 
 const Navbar = () => {
