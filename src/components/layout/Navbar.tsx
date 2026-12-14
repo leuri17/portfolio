@@ -11,7 +11,7 @@ type navLink = {
   external?: boolean;
 };
 
-const navLinks: Array<navLink> = [
+export const navLinks: Array<navLink> = [
   { label: 'Projects', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'GitHub', href: site.socials.github, icon: GithubIcon, external: true },

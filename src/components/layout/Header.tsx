@@ -3,6 +3,7 @@
 import { CommandLineIcon, DownloadIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
+import MobileMenu from './MobileMenu';
 import Navbar from './Navbar';
 
 import LinkButton from '../ui/LinkButton';
@@ -29,7 +30,10 @@ const Header = () => {
         label="Resume"
         icon={DownloadIcon}
         size="lg"
+        className="max-md:hidden"
       />
+
+      <MobileMenu />
     </header>
   );
 };
