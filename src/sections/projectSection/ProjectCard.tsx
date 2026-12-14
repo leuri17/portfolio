@@ -20,7 +20,7 @@ type ProjectCardProps = {
   className?: string;
 };
 
-const dialogCopyFor = (action: Project['clickAction']) => {
+const dialogCopyFor = (action: NonNullable<Project['clickAction']>) => {
   switch (action.type) {
     case 'none':
       return {
@@ -39,20 +39,31 @@ const dialogCopyFor = (action: Project['clickAction']) => {
 
 const ProjectCard = ({ project, className }: ProjectCardProps) => {
   const [open, setOpen] = useState(false);
-  const dialogCopy = dialogCopyFor(project.clickAction);
+  const action = project.clickAction;
+  const dialogCopy = action && dialogCopyFor(action);
 
-  const href = project.clickAction.type === 'web' ? project.clickAction.url : '#';
+  const href = action?.type === 'web' ? action.url : '#';
 
   const handleViewClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (project.clickAction.type === 'web') return;
+    if (action?.type === 'web') return;
     e.preventDefault();
     setOpen(true);
   };
 
   return (
     <>
-      <Card className={cn('h-full group border transition-all hover:border-destructive/50', className)}>
-        <Image src={`/projects/${project.img}`} width={1875} height={951} alt={`${project.name} Dashboard`} />
+      <Card
+        className={cn(
+          'h-full group border transition-all hover:border-destructive/50',
+          !project.img && 'pt-0',
+          className
+        )}
+      >
+        {project.img ? (
+          <Image src={`/projects/${project.img}`} width={1875} height={951} alt={`${project.name} Dashboard`} />
+        ) : (
+          <div className="aspect-[1875/951] bg-muted" aria-hidden="true" />
+        )}
 
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -70,60 +81,66 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           </CardDescription>
         </CardHeader>
 
-        <CardFooter className="mt-auto flex justify-end">
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ variant: 'secondary', size: 'lg' })}
-            onClick={handleViewClick}
-          >
-            <span className="font-bold">View project</span>
-            <HugeiconsIcon icon={ArrowBigRight} strokeWidth={2.5} />
-          </a>
+        <CardFooter className={cn('mt-auto flex', action && 'justify-end')}>
+          {action ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: 'secondary', size: 'lg' })}
+              onClick={handleViewClick}
+            >
+              <span className="font-bold">View project</span>
+              <HugeiconsIcon icon={ArrowBigRight} strokeWidth={2.5} />
+            </a>
+          ) : (
+            <p className="text-sm text-muted-foreground">{project.label}</p>
+          )}
         </CardFooter>
       </Card>
 
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-sm">
-          {dialogCopy && (
-            <DialogHeader>
-              <DialogTitle>{dialogCopy.title}</DialogTitle>
-              <DialogDescription>{dialogCopy.description}</DialogDescription>
-            </DialogHeader>
-          )}
+      {action && (
+        <Dialog open={open} onOpenChange={setOpen}>
+          <DialogContent className="w-sm">
+            {dialogCopy && (
+              <DialogHeader>
+                <DialogTitle>{dialogCopy.title}</DialogTitle>
+                <DialogDescription>{dialogCopy.description}</DialogDescription>
+              </DialogHeader>
+            )}
 
-          {project.clickAction.type === 'app' && (
-            <div className="flex gap-4">
-              {(
-                [
-                  { url: project.clickAction.iosUrl, icon: AppStoreIcon, label: 'Apple Store' },
-                  { url: project.clickAction.androidUrl, icon: PlayStoreIcon, label: 'Play Store' },
-                ] as const
-              ).map(({ url, icon, label }) => (
-                <HoverCard key={label}>
-                  <HoverCardTrigger
-                    delay={10}
-                    closeDelay={100}
-                    render={
-                      <a href={url} target="_blank" rel="noopener noreferrer">
-                        <HugeiconsIcon
-                          icon={icon}
-                          size={36}
-                          className="transition-all hover:text-destructive hover:scale-105"
-                        />
-                      </a>
-                    }
-                  />
-                  <HoverCardContent className="flex w-auto flex-col gap-0.5">
-                    <div>{label}</div>
-                  </HoverCardContent>
-                </HoverCard>
-              ))}
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+            {action.type === 'app' && (
+              <div className="flex gap-4">
+                {(
+                  [
+                    { url: action.iosUrl, icon: AppStoreIcon, label: 'Apple Store' },
+                    { url: action.androidUrl, icon: PlayStoreIcon, label: 'Play Store' },
+                  ] as const
+                ).map(({ url, icon, label }) => (
+                  <HoverCard key={label}>
+                    <HoverCardTrigger
+                      delay={10}
+                      closeDelay={100}
+                      render={
+                        <a href={url} target="_blank" rel="noopener noreferrer">
+                          <HugeiconsIcon
+                            icon={icon}
+                            size={36}
+                            className="transition-all hover:text-destructive hover:scale-105"
+                          />
+                        </a>
+                      }
+                    />
+                    <HoverCardContent className="flex w-auto flex-col gap-0.5">
+                      <div>{label}</div>
+                    </HoverCardContent>
+                  </HoverCard>
+                ))}
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
     </>
   );
 };

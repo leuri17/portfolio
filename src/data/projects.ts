@@ -6,8 +6,7 @@ export const projectList: Project[] = [
     description:
       'Enterprise banking web application used across multiple countries. Contributed to frontend features, maintenance, and multi-region support.',
     tech: ['Java', 'JSP', 'JavaScript'],
-    img: 'caixabanknow.png',
-    clickAction: { type: 'web', url: 'https://loc.caixabank.de/GPeticiones' },
+    label: 'Client work, Sopra Steria',
   },
   {
     name: 'PitchDesk',
