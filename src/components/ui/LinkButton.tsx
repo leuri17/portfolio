@@ -1,4 +1,5 @@
 import { HugeiconsIcon, IconSvgElement } from '@hugeicons/react';
+import { type MouseEvent } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -21,7 +22,7 @@ type UrlLinkButton = BaseLinkButton & {
 
 type FunctionLinkButton = BaseLinkButton & {
   href?: never;
-  onClick: () => void;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
 type LinkButtonProps = UrlLinkButton | FunctionLinkButton;
@@ -63,12 +64,12 @@ const LinkButton = ({
         className
       )}
       onClick={(ev) => {
+        onClick?.(ev);
+
         if (props.href?.startsWith('#')) {
           ev.preventDefault();
           handleAnchorClick();
         }
-
-        onClick?.();
       }}
     >
       <span className="tracking-wide">{label}</span>
