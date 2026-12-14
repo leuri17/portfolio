@@ -9,8 +9,8 @@ import LinkButton from '../ui/LinkButton';
 
 const Header = () => {
   return (
-    <header className="flex items-center justify-between pt-8">
-      <div className="flex items-center gap-3 group cursor-pointer">
+    <header id="top" className="flex items-center justify-between pt-8">
+      <a href="#top" className="flex items-center gap-3 group">
         <div className="bg-primary size-10 rounded-full bg-linear-to-br from-primary to-destructive flex items-center justify-center transition-transform group-hover:scale-105">
           <HugeiconsIcon icon={CommandLineIcon} strokeWidth={2} className="shadow-[0_0_25px] shadow-red-500/45" />
         </div>
@@ -18,7 +18,7 @@ const Header = () => {
         <h1 className="text-lg font-bold uppercase leading-5 tracking-wide line-clamp-2">
           Leuri <span className="md:block">Alonso</span>
         </h1>
-      </div>
+      </a>
 
       <Navbar />
 

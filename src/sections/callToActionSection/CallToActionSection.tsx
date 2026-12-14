@@ -1,12 +1,15 @@
 'use client';
 
-import { MailIcon } from '@hugeicons/core-free-icons';
+import { Copy01Icon, MailIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 
 import LinkButton from '@/components/ui/LinkButton';
 import Section from '@/components/ui/Section';
 
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
+import { site } from '@/data/site';
 import { copyEmail } from '@/lib/utils';
 
 const CallToActionSection = () => {
@@ -33,9 +36,9 @@ const CallToActionSection = () => {
         </p>
       </div>
 
-      <div>
+      <div className="flex items-center gap-3">
         <LinkButton
-          onClick={copyEmail}
+          href={`mailto:${site.email}`}
           label="Get in touch"
           variant="button"
           className="font-semibold text-lg bg-linear-to-br from-primary to-destructive hover:scale-105"
@@ -43,6 +46,15 @@ const CallToActionSection = () => {
           iconSize={6}
           size="xl"
         />
+        <Button
+          variant="outline"
+          size="icon-lg"
+          className="size-12 rounded-full"
+          aria-label="Copy email address"
+          onClick={copyEmail}
+        >
+          <HugeiconsIcon icon={Copy01Icon} className="size-6" strokeWidth={2.5} />
+        </Button>
       </div>
     </Section>
   );
