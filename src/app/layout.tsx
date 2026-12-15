@@ -36,6 +36,34 @@ export const viewport: Viewport = {
   themeColor: '#0A0A0A',
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: site.name,
+      alternateName: site.alternateName,
+      jobTitle: site.jobTitle,
+      worksFor: { '@type': 'Organization', name: site.employer },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.location,
+        addressCountry: site.country,
+      },
+      knowsLanguage: site.languages,
+      knowsAbout: site.knowsAbout,
+      sameAs: [site.socials.github, site.socials.linkedin],
+      url: site.url,
+    },
+    {
+      '@type': 'WebSite',
+      name: site.alternateName,
+      url: site.url,
+      inLanguage: 'en',
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,6 +72,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn('dark font-sans', figtree.variable)}>
       <body className="bg-background text-foreground antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="flex flex-col items-center">
           <main className="w-full max-w-5xl px-6">{children}</main>
           <Toaster position="top-center" theme="dark" richColors={true} />
