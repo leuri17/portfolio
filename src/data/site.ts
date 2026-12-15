@@ -19,7 +19,7 @@ export const site: Site = {
   careerStartYear,
   bio: `${name} is a ${jobTitle.toLowerCase()} based in ${location}, Netherlands, with experience since ${careerStartYear} in React, TypeScript and Java/Spring Boot.`,
   positioning: `${name} is a ${jobTitle.toLowerCase()} in ${location} who builds React/Next.js products and Java/Spring backends, available for hire and for freelance projects.`,
-  availability: 'Open to opportunities',
+  availability: 'Open to roles · Taking freelance projects',
   kvk: { name: 'Leuri Alonso', number: '42208428' },
   socials: {
     github: 'https://github.com/leuri17',

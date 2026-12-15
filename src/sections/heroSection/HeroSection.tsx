@@ -8,6 +8,7 @@ import PingDot from '@/components/ui/PingDot';
 import Section from '@/components/ui/Section';
 
 import { Badge } from '@/components/ui/badge';
+import { site } from '@/data/site';
 
 const HeroSection = () => {
   return (
@@ -20,10 +21,10 @@ const HeroSection = () => {
 
         <Badge
           variant={'destructive'}
-          className="border-destructive/30 text-xs tracking-wide px-3 py-4.5 uppercase gap-1.5"
+          className="h-auto max-w-full whitespace-normal text-balance text-center border-destructive/30 text-xs tracking-wide px-3 py-2.5 uppercase gap-1.5"
         >
           <PingDot />
-          <span>Open to opportunities</span>
+          <span>{site.availability}</span>
         </Badge>
       </div>
 
@@ -37,8 +38,8 @@ const HeroSection = () => {
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 md:text-2xl">
           Building high-performance web applications with a focus on{' '}
-          <span className="text-slate-100 font-medium">precision, security, user experience</span>. 3+ years of
-          experience, including enterprise banking platforms.
+          <span className="text-slate-100 font-medium">precision, security, user experience</span>. Professional
+          experience since {site.careerStartYear}, including enterprise banking platforms.
         </p>
         <div className="flex flex-col gap-4 items-center sm:flex-row sm:gap-6">
           <LinkButton
