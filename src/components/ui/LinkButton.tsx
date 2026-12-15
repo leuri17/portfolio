@@ -10,7 +10,7 @@ type BaseLinkButton = {
   variant: 'link' | 'button' | 'outline';
   label: string;
   icon?: IconSvgElement;
-  iconSize?: number;
+  iconSize?: 4 | 5 | 6;
   download?: string;
   size?: 'sm' | 'default' | 'xs' | 'lg' | 'xl';
 };
@@ -26,6 +26,9 @@ type FunctionLinkButton = BaseLinkButton & {
 };
 
 type LinkButtonProps = UrlLinkButton | FunctionLinkButton;
+
+/** Spelled out per size: Tailwind only generates classes it can read as complete strings. */
+const iconSizes = { 4: 'size-4', 5: 'size-5', 6: 'size-6' };
 
 const LinkButton = ({
   className = '',
@@ -73,7 +76,7 @@ const LinkButton = ({
       }}
     >
       <span className="tracking-wide">{label}</span>
-      {icon && <HugeiconsIcon icon={icon} className={`size-${iconSize}`} strokeWidth={isLink ? 2 : 2.5} />}
+      {icon && <HugeiconsIcon icon={icon} className={iconSizes[iconSize]} strokeWidth={isLink ? 2 : 2.5} />}
     </a>
   );
 };

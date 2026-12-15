@@ -46,6 +46,7 @@ const HeroSection = () => {
             variant="button"
             label="View projects"
             icon={ArrowBigDown}
+            iconSize={6}
             className="font-bold text-md bg-linear-to-br from-primary to-destructive hover:scale-105 sm:w-fit"
             size="xl"
           />
