@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- The letters are the same path as src/app/icon.svg. Typeset in Figtree. -->
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9F0712"/>
+      <stop offset="1" stop-color="#FF6467"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9F0712"/>
+      <stop offset="1" stop-color="#FF6467"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <g transform="translate(784 155) scale(5)">
+    <rect width="64" height="64" rx="14" fill="url(#mark)"/>
+    <path
+      d="M9.83 16v32h12M54 48L44 16L34 48M37.6 40.5h12.8"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+  <g font-family="Figtree" font-weight="800" font-size="128" letter-spacing="-3" fill="#FAFAFA">
+    <text x="96" y="240">LEURI</text>
+    <text x="96" y="362">ALONSO</text>
+  </g>
+  <rect x="96" y="396" width="120" height="8" rx="4" fill="url(#bar)"/>
+  <text x="96" y="456" font-family="Figtree" font-weight="400" font-size="34" letter-spacing="1.5" fill="#A1A1A1">FRONTEND &amp; FULL-STACK ENGINEER</text>
+</svg>

@@ -4,18 +4,36 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { Toaster } from 'sonner';
+import { site } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'Leuri Alonso — Software Engineer',
-  description: 'Frontend / Full-Stack Engineer building modern web applications with React and TypeScript.',
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'Leuri Alonso — Software Engineer',
+    template: '%s — Leuri Alonso',
+  },
+  description:
+    'Frontend and full-stack engineer in Rotterdam building web applications with React, TypeScript and Java. Open to opportunities.',
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    siteName: 'Leuri Alonso',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
+  authors: [{ name: 'Leuri Alonso', url: site.url }],
+  creator: 'Leuri Alonso',
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#0A0A0A',
 };
 
 export default function RootLayout({
