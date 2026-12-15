@@ -1,6 +1,7 @@
 import './globals.css';
 
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { Toaster } from 'sonner';
@@ -78,6 +79,7 @@ export default function RootLayout({
           <Toaster position="top-center" theme="dark" richColors={true} />
         </div>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
