@@ -10,6 +10,7 @@ export type Site = {
   languages: string[];
   knowsAbout: string[];
   availability: string;
+  kvk: { name: string; number: string };
   socials: {
     github: string;
     linkedin: string;

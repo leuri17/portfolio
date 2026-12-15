@@ -12,6 +12,7 @@ export const site: Site = {
   languages: ['es', 'en'],
   knowsAbout: ['React', 'Next.js', 'TypeScript', 'Java', 'Spring Boot'],
   availability: 'Open to opportunities',
+  kvk: { name: 'Leuri Alonso', number: '42208428' },
   socials: {
     github: 'https://github.com/leuri17',
     linkedin: 'https://linkedin.com/in/leuri17',
