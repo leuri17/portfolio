@@ -60,7 +60,7 @@ const LinkButton = ({
       className={cn(
         'cursor-pointer',
         buttonVariants({ variant: styleVariant, size }),
-        isLink && 'flex-row-reverse p-0 text-muted-foreground',
+        isLink && 'flex-row-reverse p-0 text-muted-foreground hover:no-underline hover:text-foreground',
         className
       )}
       onClick={(ev) => {
