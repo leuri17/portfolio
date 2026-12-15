@@ -30,7 +30,7 @@ const HeroSection = () => {
 
       <div className="text-center sm:text-left">
         <h1 className="text-5xl font-extrabold tracking-tight mb-8 uppercase sm:text-7xl lg:text-8xl">
-          Frontend & Full-Stack Engineer{' '}
+          {site.jobTitle}{' '}
           <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-destructive">
             building the future
           </span>{' '}

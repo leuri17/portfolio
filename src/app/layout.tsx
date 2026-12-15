@@ -13,11 +13,10 @@ const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Leuri Alonso — Software Engineer',
+    default: `${site.alternateName} — ${site.jobTitle}`,
     template: '%s — Leuri Alonso',
   },
-  description:
-    'Frontend and full-stack engineer in Rotterdam building web applications with React, TypeScript and Java. Open to opportunities.',
+  description: `${site.jobTitle} in ${site.location} building web applications with React, TypeScript and Java. ${site.availability}.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',

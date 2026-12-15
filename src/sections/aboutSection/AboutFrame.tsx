@@ -1,3 +1,4 @@
+import { site } from '@/data/site';
 import SocialCard from './SocialCard';
 
 const AboutFrame = () => {
@@ -6,9 +7,9 @@ const AboutFrame = () => {
       <h2 className="text-5xl font-black mb-4">About</h2>
       <div className="text-muted-foreground leading-relaxed text-lg">
         <p className="mb-6">
-          I am a Full-Stack Software Engineer with experience building and maintaining web applications across frontend
-          and backend systems. I have worked with technologies such as React, TypeScript and Java/Spring, contributing
-          to <span className="text-accent-foreground font-bold">scalable and maintainable</span> solutions in enterprise
+          I am a {site.jobTitle} with experience building and maintaining web applications across frontend and backend
+          systems. I have worked with technologies such as React, TypeScript and Java/Spring, contributing to{' '}
+          <span className="text-accent-foreground font-bold">scalable and maintainable</span> solutions in enterprise
           environments.
         </p>
         <p className="mb-12">

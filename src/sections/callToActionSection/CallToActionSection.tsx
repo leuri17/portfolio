@@ -31,7 +31,7 @@ const CallToActionSection = () => {
         </h2>
 
         <p className="text-lg text-muted-foreground leading-relaxed max-w-xl sm:text-xl md:mb-12 md:text-2xl">
-          Software Engineer <span className="text-slate-100 font-medium">since {site.careerStartYear}</span>, building
+          {site.jobTitle} <span className="text-slate-100 font-medium">since {site.careerStartYear}</span>, building
           modern web applications with React and Java. Based in {site.location} and open to roles and freelance
           projects.
         </p>
