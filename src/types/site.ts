@@ -9,6 +9,9 @@ export type Site = {
   country: string;
   languages: string[];
   knowsAbout: string[];
+  careerStartYear: number;
+  bio: string;
+  positioning: string;
   availability: string;
   kvk: { name: string; number: string };
   socials: {

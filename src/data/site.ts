@@ -1,16 +1,24 @@
 import type { Site } from '@/types/site';
 
+const name = 'Leuri Alonso';
+const jobTitle = 'Full-Stack Engineer';
+const location = 'Rotterdam';
+const careerStartYear = 2022;
+
 export const site: Site = {
   name: 'Leuri Alonso Saturria',
-  alternateName: 'Leuri Alonso',
-  jobTitle: 'Full-Stack Engineer',
+  alternateName: name,
+  jobTitle,
   employer: 'Sopra Steria',
   url: 'https://leurialonso.dev',
   email: 'leuri77@gmail.com',
-  location: 'Rotterdam',
+  location,
   country: 'NL',
   languages: ['es', 'en'],
   knowsAbout: ['React', 'Next.js', 'TypeScript', 'Java', 'Spring Boot'],
+  careerStartYear,
+  bio: `${name} is a ${jobTitle.toLowerCase()} based in ${location}, Netherlands, with experience since ${careerStartYear} in React, TypeScript and Java/Spring Boot.`,
+  positioning: `${name} is a ${jobTitle.toLowerCase()} in ${location} who builds React/Next.js products and Java/Spring backends, available for hire and for freelance projects.`,
   availability: 'Open to opportunities',
   kvk: { name: 'Leuri Alonso', number: '42208428' },
   socials: {
