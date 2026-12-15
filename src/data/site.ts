@@ -2,6 +2,7 @@ import type { Site } from '@/types/site';
 
 export const site: Site = {
   name: 'Leuri Alonso Saturria',
+  url: 'https://leurialonso.dev',
   email: 'leuri77@gmail.com',
   location: 'Rotterdam',
   availability: 'Open to opportunities',
