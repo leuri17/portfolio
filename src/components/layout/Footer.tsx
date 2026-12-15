@@ -17,6 +17,9 @@ const Footer = () => {
           <span className="bg-border size-1 rounded-full"></span>
           <p>{site.availability}</p>
         </div>
+        <p className="text-ring/80 text-xs">
+          {site.kvk.name}, KvK {site.kvk.number}
+        </p>
       </div>
       <div className="flex gap-6">
         <LinkButton href={site.socials.github} variant="link" label="GitHub" icon={GithubIcon} />
