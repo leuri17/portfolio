@@ -43,6 +43,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
   const dialogCopy = action && dialogCopyFor(action);
 
   const href = action?.type === 'web' ? action.url : '#';
+  const opensInNewTab = action?.type === 'web';
 
   const handleViewClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (action?.type === 'web') return;
@@ -85,8 +86,8 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           {action ? (
             <a
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={opensInNewTab ? '_blank' : undefined}
+              rel={opensInNewTab ? 'noopener noreferrer' : undefined}
               className={buttonVariants({ variant: 'secondary', size: 'lg' })}
               onClick={handleViewClick}
             >

@@ -53,13 +53,13 @@ const LinkButton = ({
     }
   };
 
-  const isMail = props.href?.startsWith('mailto:');
+  const opensInNewTab = !!props.href && !props.href.startsWith('mailto:') && !props.href.startsWith('#');
 
   return (
     <a
       {...props}
-      target={isMail ? undefined : '_blank'}
-      rel={isMail ? undefined : 'noopener noreferrer'}
+      target={opensInNewTab ? '_blank' : undefined}
+      rel={opensInNewTab ? 'noopener noreferrer' : undefined}
       className={cn(
         'cursor-pointer',
         buttonVariants({ variant: styleVariant, size }),
