@@ -20,17 +20,9 @@ There is no `codemap.md` yet. The layout is small enough to describe here:
 | `src/types/`         | Types for the data files.                                                                                                        |
 | `src/lib/utils.ts`   | `cn()` helper.                                                                                                                   |
 | `public/`            | Images (project screenshots, preview).                                                                                           |
-| `docs/`              | Planning docs. `docs/revamp-plan.md` is the plan for the current redesign.                                                       |
+| `docs/`              | Planning docs.                                                                                                                   |
 
 Conventions: components are PascalCase files with named exports, section folders are camelCase, imports use the `@/` alias, and content changes go in `src/data/` rather than hardcoded in JSX.
-
-## Revamp plan
-
-The portfolio is being redesigned. Before starting any revamp task, read `docs/revamp-plan.md`:
-
-- Work through it in the order it sets. Do not pull later items forward without asking.
-- One plan item per branch and PR (see Workflow preferences).
-- Do not edit the plan itself unless asked. If something in it turns out to be wrong or blocked, stop and say so.
 
 ## Workflow
 
@@ -128,7 +120,7 @@ If a task seems to need a server feature, stop and ask rather than removing `out
   - Types: `feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `perf`, `style`, `build`, `ci`.
   - Scope: the affected area (e.g. `(hero)`, `(about)`, `(projects)`, `(experience)`, `(tech-stack)`, `(cta)`, `(layout)`, `(ui)`, `(data)`, `(seo)`, `(analytics)`, `(deps)`, `(docs)`).
   - Subject: imperative mood, present tense, lowercase first letter, no trailing period, 72 chars or fewer.
-- Body (optional) explains why, not what. Reference the relevant item of `docs/revamp-plan.md` if the commit is part of it.
+- Body (optional) explains why, not what.
 
 ## Pre-commit verification
 
