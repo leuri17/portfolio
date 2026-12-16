@@ -12,6 +12,7 @@ export type Site = {
   careerStartYear: number;
   bio: string;
   positioning: string;
+  tagline: string;
   availability: { roles: string; freelance: string };
   kvk: { name: string; number: string };
   socials: {

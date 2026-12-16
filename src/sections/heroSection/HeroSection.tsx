@@ -34,29 +34,32 @@ const HeroSection = () => {
 
       <div className="text-center sm:text-left">
         <h1 className="text-5xl font-extrabold tracking-tight mb-8 uppercase sm:text-7xl lg:text-8xl">
-          {site.jobTitle}{' '}
+          {site.alternateName} <br />
           <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-destructive">
-            building the future
-          </span>{' '}
-          of web
+            {site.jobTitle}
+          </span>
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 md:text-2xl">
-          Building high-performance web applications with a focus on{' '}
-          <span className="text-slate-100 font-medium">precision, security, user experience</span>. Professional
-          experience since {site.careerStartYear}, including enterprise banking platforms.
+          {site.tagline} Professional experience since {site.careerStartYear}, including enterprise banking platforms.
         </p>
         <div className="flex flex-col gap-4 items-center sm:flex-row sm:gap-6">
           <LinkButton
             href="#projects"
             variant="button"
-            label="View projects"
+            label="See my work"
             icon={ArrowBigDown}
             iconSize={6}
             className="font-bold text-md bg-linear-to-br from-primary to-destructive hover:scale-105 sm:w-fit"
             size="xl"
           />
 
-          <LinkButton href="#about" variant="outline" label="Experience" className="font-bold text-md" size="xl" />
+          <LinkButton
+            href="#contact"
+            variant="outline"
+            label="Start a project"
+            className="font-bold text-md"
+            size="xl"
+          />
         </div>
       </div>
     </Section>
