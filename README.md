@@ -1,8 +1,8 @@
-# Leuri Alonso — Software Engineer Portfolio
+# Leuri Alonso — Full-Stack Engineer Portfolio
 
 [![CI](https://github.com/leuri17/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/leuri17/portfolio/actions/workflows/ci.yml)
 
-Personal portfolio showcasing my work as a **Frontend / Full-Stack Software Engineer**, including selected projects, technical skills and development practices.
+Personal portfolio showcasing my work as a **Full-Stack Engineer**, including selected projects, technical skills and development practices.
 
 The goal of this project is to demonstrate modern frontend development using a **production-ready stack** and professional tooling.
 
@@ -88,7 +88,7 @@ Pull requests are used to integrate new features into the **main** branch.
 
 **Leuri Alonso Saturria**
 
-Frontend / Full-Stack Software Engineer  
+Full-Stack Engineer  
 Based in Rotterdam 🇳🇱
 
 GitHub  

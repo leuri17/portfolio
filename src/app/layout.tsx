@@ -5,7 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { Toaster } from 'sonner';
-import { site } from '@/data/site';
+import { availabilityLine, site } from '@/data/site';
 import { cn } from '@/lib/utils';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
@@ -13,11 +13,10 @@ const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Leuri Alonso — Software Engineer',
+    default: `${site.alternateName} — ${site.jobTitle}`,
     template: '%s — Leuri Alonso',
   },
-  description:
-    'Frontend and full-stack engineer in Rotterdam building web applications with React, TypeScript and Java. Open to opportunities.',
+  description: `${site.jobTitle} in ${site.location} building web applications with React, TypeScript and Java. ${availabilityLine}.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',
