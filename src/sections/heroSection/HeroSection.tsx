@@ -17,7 +17,7 @@ const HeroSection = () => {
       <div className="flex flex-col items-center gap-4 mb-2 sm:mb-10 sm:flex-row">
         <Badge variant={'secondary'} className="font-semibold tracking-wide px-3 py-4.5 uppercase">
           <HugeiconsIcon icon={LocationIcon} strokeWidth={2} className="text-destructive" />
-          <span>Based in rotterdam</span>
+          <span>Based in {site.location}</span>
         </Badge>
 
         <Badge
