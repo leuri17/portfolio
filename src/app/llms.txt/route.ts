@@ -1,5 +1,5 @@
 import { experienceList } from '@/data/experience';
-import { site } from '@/data/site';
+import { availabilityLine, site } from '@/data/site';
 
 export const dynamic = 'force-static';
 
@@ -14,7 +14,7 @@ export function GET() {
 
   const text = [
     `# ${site.alternateName}`,
-    `> ${site.jobTitle} in ${site.location} building web applications with ${andList(site.knowsAbout)}. ${site.availability}.`,
+    `> ${site.jobTitle} in ${site.location} building web applications with ${andList(site.knowsAbout)}. ${availabilityLine}.`,
     `${site.name} is based in ${site.location}, ${displayName('region', site.country)}, and speaks ${andList(
       site.languages.map((code) => displayName('language', code))
     )}.`,
