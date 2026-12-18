@@ -1,3 +1,4 @@
+import { education, languages } from '@/data/about';
 import { site } from '@/data/site';
 import SocialCard from './SocialCard';
 
@@ -20,6 +21,24 @@ const AboutFrame = () => {
           reliable, scalable and easy to evolve over time.
         </p>
       </div>
+      <dl className="mb-12 grid gap-6 sm:grid-cols-2">
+        <div>
+          <dt className="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Education</dt>
+          <dd className="text-lg leading-relaxed text-muted-foreground">
+            {`${education.title}, ${education.school}, ${education.period}`}
+          </dd>
+        </div>
+        <div>
+          <dt className="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Languages</dt>
+          <dd>
+            <ul className="text-lg leading-relaxed text-muted-foreground">
+              {languages.map((language) => (
+                <li key={language.name}>{`${language.name} (${language.level.toLowerCase()})`}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
       <SocialCard />
     </div>
   );
