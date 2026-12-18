@@ -62,28 +62,19 @@ const projectEntries: ProjectEntry[] = [
     slug: 'caixabanknow',
     name: 'CaixaBankNow',
     description:
-      'Enterprise online-banking platform used in six countries. Frontend features, maintenance and multi-region support, and early contributions to the migration to React and Java/Spring Boot.',
+      'Enterprise banking web application used across multiple countries. Contributed to frontend features, maintenance, and multi-region support.',
     kind: 'client',
     role: 'Full-Stack Engineer',
-    year: 'Apr 2025 – Dec 2026',
+    year: 'TODO(leuri): add the period once #61 is reviewed',
     status: 'live',
-    tech: ['Java', 'Spring Boot', 'React', 'JSP', 'JavaScript'],
-    highlights: [
-      'Cut the load time of the contacts list page from 2–3 minutes to under one second.',
-      'Implemented Verification of Payee, integrating backend services for payee identity validation.',
-      'Shipped a release about once a week, with deployments and production support.',
-    ],
+    tech: ['Java', 'JSP', 'JavaScript'],
     links: {},
     label: 'Client work, Sopra Steria',
     caseStudy: {
-      problem:
-        'CaixaBank Now International is a corporate banking platform serving clients in the UK, Poland, Germany, France, Italy and Morocco. The work was frontend features and maintenance on a Java and JSP codebase, then the first steps of the migration to React and Java/Spring Boot.',
-      constraints:
-        'It is a live banking product in six countries, with a release about once a week and production support. Nothing internal can be shown publicly, so this entry is a mention: no screenshot and no link.',
-      decisions:
-        'Verification of Payee was built by integrating the backend services for payee identity validation into the frontend. A performance bottleneck on the contacts list page was diagnosed and fixed.',
-      outcome:
-        'TODO(leuri): add any further outcome you are allowed to publish, for example how many clients or countries the feature reached.',
+      problem: 'TODO(leuri): write once #61 is reviewed.',
+      constraints: 'TODO(leuri): write once #61 is reviewed.',
+      decisions: 'TODO(leuri): write once #61 is reviewed.',
+      outcome: 'TODO(leuri): write once #61 is reviewed.',
     },
   },
   {
