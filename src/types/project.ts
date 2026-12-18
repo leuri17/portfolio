@@ -38,5 +38,7 @@ export type Project = {
   /** Replaces the "View project" button on a project without a `clickAction`. */
   label?: string;
   img?: string;
+  /** Describes what the image shows; required whenever `img` is set. */
+  imgAlt?: string;
   clickAction?: { type: 'web'; url: string } | { type: 'app'; androidUrl: string; iosUrl: string } | { type: 'none' };
 };

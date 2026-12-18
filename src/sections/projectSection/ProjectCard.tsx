@@ -61,7 +61,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         )}
       >
         {project.img ? (
-          <Image src={`/projects/${project.img}`} width={1875} height={951} alt={`${project.name} Dashboard`} />
+          <Image src={`/projects/${project.img}`} width={1875} height={951} alt={project.imgAlt ?? ''} />
         ) : (
           <div className="aspect-[1875/951] bg-muted" aria-hidden="true" />
         )}
