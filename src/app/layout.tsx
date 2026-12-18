@@ -6,6 +6,7 @@ import type { Metadata, Viewport } from 'next';
 import { Figtree } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { availabilityLine, site } from '@/data/site';
+import { andList } from '@/lib/text';
 import { cn } from '@/lib/utils';
 
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-sans' });
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     default: `${site.alternateName} — ${site.jobTitle}`,
     template: '%s — Leuri Alonso',
   },
-  description: `${site.jobTitle} in ${site.location} building web applications with React, TypeScript and Java. ${availabilityLine}.`,
+  description: `${site.jobTitle} in ${site.location} building web apps with ${andList(site.knowsAbout)}. ${availabilityLine}.`,
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile',

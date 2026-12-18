@@ -1,11 +1,11 @@
 import { experienceList } from '@/data/experience';
 import { availabilityLine, site } from '@/data/site';
+import { andList } from '@/lib/text';
 
 export const dynamic = 'force-static';
 
 const displayName = (type: 'language' | 'region', code: string) =>
   new Intl.DisplayNames(['en'], { type }).of(code) ?? code;
-const andList = (items: string[]) => items.join(', ').replace(/, ([^,]+)$/, ' and $1');
 const linkList = (items: Array<[label: string, url: string, note?: string]>) =>
   items.map(([label, url, note]) => `- [${label}](${url})${note ? `: ${note}` : ''}`).join('\n');
 
