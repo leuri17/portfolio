@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils';
 
 import { Experience } from '@/types/experience';
 
+import ListDot from '../ui/ListDot';
 import PingDot from '../ui/PingDot';
 
 type ExperienceItemProps = {
@@ -35,7 +36,18 @@ const ExperienceItem = ({ detailed = false, experience }: ExperienceItemProps) =
             </span>
             <h3 className="text-2xl font-bold">{experience.title}</h3>
             <p className="text-ring/80 font-medium">{experience.company}</p>
-            <p className="text-lg text-muted-foreground mt-4 leading-relaxed">{experience.shortDescription}</p>
+            {experience.highlights ? (
+              <ul className="mt-4 space-y-3 text-lg text-muted-foreground leading-relaxed">
+                {experience.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-3">
+                    <ListDot className="mt-3 shrink-0 bg-muted-foreground" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-lg text-muted-foreground mt-4 leading-relaxed">{experience.shortDescription}</p>
+            )}
           </div>
         </div>
       )}
