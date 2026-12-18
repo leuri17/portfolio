@@ -7,7 +7,7 @@ export const experienceList: Experience[] = [
     current: true,
     initDate: 'Apr 2023',
     shortDescription:
-      'Develop and maintain enterprise web applications. Implement frontend features and integrate with backend services (Java/Spring APIs). Work in Agile teams and support production systems.',
+      'Develops and maintains enterprise web applications, implements frontend features, integrates with Java/Spring APIs, works in Agile teams and supports production systems.',
     highlights: [
       'Built frontend features for CaixaBank Now International, a corporate banking platform serving clients in the UK, Poland, Germany, France, Italy and Morocco.',
       'Implemented Verification of Payee, integrating backend services for payee identity validation.',

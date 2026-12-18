@@ -1,4 +1,6 @@
 import { experienceList } from '@/data/experience';
+import { faqList } from '@/data/faq';
+import { audience, maintenance, processSteps, serviceList, workingLanguages } from '@/data/services';
 import { availabilityLine, site } from '@/data/site';
 import { andList } from '@/lib/text';
 
@@ -19,6 +21,16 @@ export function GET() {
       site.languages.map((code) => displayName('language', code))
     )}.`,
     current && `${current.title} at ${current.company} since ${current.initDate}. ${current.shortDescription}`,
+    '## Services',
+    `Who it is for: ${audience}`,
+    `Working languages: ${workingLanguages}`,
+    ...serviceList.map(
+      (service) => `### ${service.name}\n\n${service.summary} Best for: ${service.bestFor} Scope: ${service.scope}`
+    ),
+    `### Process\n\n${processSteps.map((step, index) => `${index + 1}. ${step.name}: ${step.description}`).join('\n')}`,
+    `${maintenance.name}: ${maintenance.summary}`,
+    '## FAQ',
+    ...faqList.map((entry) => `### ${entry.question}\n\n${entry.answer}`),
     '## Contact',
     linkList([
       ['Email', `mailto:${site.email}`, site.email],
