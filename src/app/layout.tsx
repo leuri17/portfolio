@@ -36,13 +36,17 @@ export const viewport: Viewport = {
   themeColor: '#0A0A0A',
 };
 
+const personId = `${site.url}/#person`;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
+      '@id': personId,
       name: site.name,
       alternateName: site.alternateName,
+      description: site.bio,
       jobTitle: site.jobTitle,
       worksFor: { '@type': 'Organization', name: site.employer },
       address: {
@@ -60,6 +64,8 @@ const jsonLd = {
       name: site.alternateName,
       url: site.url,
       inLanguage: 'en',
+      author: { '@id': personId },
+      publisher: { '@id': personId },
     },
   ],
 };
