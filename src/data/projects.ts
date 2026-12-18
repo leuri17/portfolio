@@ -47,6 +47,8 @@ const projectEntries: ProjectEntry[] = [
       playStore: 'https://play.google.com/store/apps/details?id=com.soprasteria.incv&hl=es_US',
     },
     img: 'incv.png',
+    imgAlt:
+      'inCV mobile app: the introduction screen, the list of CV sections to fill in, the preview of the finished CV and the personal details form, shown in Spanish.',
     caseStudy: {
       problem:
         'The work covered the first version of inCV: a guided, accessible flow for building a professional CV on a phone.',
