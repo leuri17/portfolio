@@ -67,7 +67,7 @@ const projectEntries: ProjectEntry[] = [
       'Enterprise banking web application used across multiple countries. Contributed to frontend features, maintenance, and multi-region support.',
     kind: 'client',
     role: 'Full-Stack Engineer',
-    year: 'TODO(leuri): add the period once #61 is reviewed',
+    year: 'Jan 2025 – Dec 2026',
     status: 'live',
     tech: ['Java', 'JSP', 'JavaScript'],
     links: {},
