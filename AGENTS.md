@@ -4,7 +4,7 @@ Personal portfolio of Leuri Alonso, live at [leurialonso.dev](https://leurialons
 
 - **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (`base-maia` style, Base UI primitives, Hugeicons) · Framer Motion · pnpm.
 - **Hosting:** Vercel. `main` deploys to production. Every other pushed branch gets a preview deployment.
-- **Static export:** `next.config.ts` sets `output: 'export'` and `images.unoptimized`. The site ships as plain HTML/CSS/JS.
+- **Platform:** no static export. Pages are statically prerendered and served by Vercel; server features (Route Handlers, Server Actions, image optimisation) are allowed.
 
 ## Repository Map
 
@@ -96,16 +96,14 @@ After completing a multi-step plan, before declaring work done:
 - Keep each piece of content in one place (`src/data/` or metadata) and derive the rest from it, so the page, metadata and structured data never disagree.
 - Every image needs meaningful `alt` text, or `alt=""` if decorative.
 
-## Static export constraints
+## Platform rules
 
-Because the site is built with `output: 'export'`:
+The site runs on Vercel without `output: 'export'`. Pages are statically prerendered (`○ (Static)` in the build output) and stay so unless a task needs otherwise.
 
-- No API routes, Server Actions, middleware/proxy, ISR or request-time APIs (`cookies()`, `headers()`).
-- Dynamic routes need `generateStaticParams`.
-- `next/image` is unoptimized: size and compress images before adding them to `public/`.
-- Forms must post to a third-party endpoint or use `mailto:`. Ask before adding a form service.
-
-If a task seems to need a server feature, stop and ask rather than removing `output: 'export'`.
+- Server features are allowed: Route Handlers, Server Actions, `headers()`/`cookies()` and image optimisation. Anything that reads request data makes its page dynamic; say so in the PR.
+- Images go through `next/image` with `width`, `height` and a `sizes` that matches the rendered width. `priority` only on an image in the first viewport.
+- Ask before adding an environment variable, a third-party provider (form, spam check, analytics) or anything that sends visitor data to another origin. Add its origin to the Content-Security-Policy in `next.config.ts` in the same PR.
+- API keys live in Vercel env vars, never in the repo.
 
 ## UI and motion
 
@@ -133,7 +131,7 @@ pnpm build
 pnpm format
 ```
 
-All four must pass. The Husky `pre-commit` hook runs lint, typecheck and format, but not the build. CI runs the build, and the static export only fails there. Format last so it never trips lint/typecheck on stale output. Do not commit if any check fails, and do not bypass hooks with `--no-verify`.
+All four must pass. The Husky `pre-commit` hook runs lint, typecheck and format, but not the build. CI runs the build; prerender and config errors only show up there. Format last so it never trips lint/typecheck on stale output. Do not commit if any check fails, and do not bypass hooks with `--no-verify`.
 
 ## Things to avoid
 
@@ -145,7 +143,7 @@ All four must pass. The Husky `pre-commit` hook runs lint, typecheck and format,
 - Do not skip the pre-commit verification (typecheck, lint, build, format).
 - Do not auto-merge PRs or push to `main`.
 - Do not push session notes or local state to the remote.
-- Do not edit generated output by hand (`.next/`, `out/`, `next-env.d.ts`).
+- Do not edit generated output by hand (`.next/`, `next-env.d.ts`).
 - Do not commit secrets or `.env*` files. Public values only, and ask before adding environment variables in Vercel.
 - Do not write inline comments that restate what the code does.
 - Do not add fallbacks for impossible error cases.
