@@ -103,6 +103,5 @@ export const workingLanguages = 'Spanish and English';
 
 export const booking: Booking = {
   label: 'Book a 20-min intro call',
-  // TODO(leuri): add the Cal.com or Calendly URL before the Services section ships in Phase 3.
-  url: null,
+  url: 'https://cal.com/leurialonso/intro',
 };
