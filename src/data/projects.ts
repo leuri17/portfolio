@@ -83,7 +83,7 @@ const projectEntries: ProjectEntry[] = [
     slug: 'portfolio',
     name: 'leurialonso.dev',
     description:
-      'This site: a statically exported Next.js app with typed content files, Tailwind and shadcn/ui, built in the open and deployed on Vercel.',
+      'This site: a statically prerendered Next.js app with typed content files, Tailwind and shadcn/ui, built in the open and deployed on Vercel.',
     kind: 'oss',
     role: 'Sole developer',
     year: '2026',
@@ -94,7 +94,7 @@ const projectEntries: ProjectEntry[] = [
       problem:
         'The site read as a job-hunting page: one own project, a carousel that hid two of three projects and almost no SEO metadata. The revamp repositions it as the portfolio of a full-stack engineer who can be hired or contracted.',
       constraints:
-        'It ships as a static export with unoptimised images, so there are no API routes, Server Actions or request-time APIs, and a form has to post to a third-party service. Content lives in typed data files so the page, the metadata, the structured data and llms.txt cannot disagree.',
+        'Pages are statically prerendered and Vercel optimises the images. The site has no API routes or Server Actions yet, and no form. Content lives in typed data files so the page, the metadata, the structured data and llms.txt cannot disagree.',
       decisions:
         'One identity in src/data/site.ts feeds the title, the meta description, the JSON-LD and llms.txt: the job title, the availability line and the start year come from there, so "since 2022" cannot go stale. Content changes go in src/data/, not in JSX.',
       outcome:
