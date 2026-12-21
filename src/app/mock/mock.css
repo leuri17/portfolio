@@ -1,0 +1,385 @@
+/*
+ * Phase 3, Step 2: a throwaway mock of the header, hero, work and services.
+ * Everything is scoped to .mock-root, so the live sections keep their tokens.
+ */
+
+@layer theme, base, components, utilities;
+
+/* The root layout centres every route in a 1024px main. The mock sets its own container. */
+body:has(.mock-root) > div > main {
+  max-width: none;
+  padding: 0;
+}
+
+@layer components {
+  html:has(.mock-root) {
+    color-scheme: dark;
+    scrollbar-color: oklch(0.94 0.012 80 / 28%) transparent;
+  }
+
+  .mock-root {
+    /* Brand, from Step 0: the banner cobalt and its lighter text grade. */
+    --brand: oklch(0.62 0.19 260);
+    --brand-text: oklch(0.72 0.15 255);
+    /* White labels reach 4.5:1 on this grade; on the banner cobalt they reach 3.7:1. */
+    --brand-fill: oklch(0.56 0.19 260);
+    --brand-rule: oklch(0.72 0.15 255 / 55%);
+
+    /* Ground: the mock's proposal. data-ground switches it for comparison. */
+    --background: oklch(0.19 0.014 70);
+    --foreground: oklch(0.94 0.012 80);
+    --plate: oklch(0.235 0.014 70);
+    --muted-foreground: oklch(0.72 0.014 80);
+    --plate-ink: oklch(0.86 0.012 80);
+    --rule: oklch(0.94 0.012 80 / 13%);
+    --rule-strong: oklch(0.94 0.012 80 / 28%);
+    --radius-plate: 10px;
+    --wrap-pad: 1.25rem;
+
+    /* The shadcn utilities keep working inside the mock. */
+    --primary: var(--brand-fill);
+    --primary-foreground: oklch(0.985 0.005 255);
+    --ring: var(--brand-text);
+    --border: var(--rule-strong);
+    --input: var(--rule-strong);
+
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.55;
+  }
+
+  .mock-root[data-ground='cool'] {
+    --background: oklch(0.17 0.022 262);
+    --plate: oklch(0.225 0.03 262);
+  }
+
+  .mock-root[data-ground='neutral'] {
+    --background: oklch(0.17 0.004 260);
+    --plate: oklch(0.215 0.005 260);
+  }
+
+  .m-wrap {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--wrap-pad));
+    margin-inline: auto;
+    padding-inline: var(--wrap-pad);
+  }
+
+  @media (min-width: 768px) {
+    .mock-root {
+      --wrap-pad: 2rem;
+    }
+  }
+
+  /* Type */
+  .m-display {
+    font-family: var(--font-instrument), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .m-mono {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m-label {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+
+  /* Parts */
+  .m-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.125rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .m-btn-primary {
+    background: var(--brand-fill);
+    color: var(--primary-foreground);
+  }
+
+  .m-btn-primary:hover {
+    box-shadow: inset 0 0 0 1px oklch(0.985 0.005 255 / 45%);
+  }
+
+  .m-btn-quiet {
+    border: 1px solid var(--rule-strong);
+    color: var(--foreground);
+  }
+
+  .m-btn-quiet:hover {
+    border-color: var(--foreground);
+  }
+
+  .m-link {
+    color: var(--brand-text);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-rule);
+    text-underline-offset: 0.16em;
+  }
+
+  .m-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .m-chip {
+    display: inline-flex;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--plate-ink);
+    white-space: nowrap;
+  }
+
+  .m-cover {
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-plate);
+    background: var(--plate);
+  }
+
+  .m-card {
+    --card-name: oklch(0.97 0.006 80);
+  }
+
+  .m-card[data-tone='brand'] {
+    --card-ground: oklch(0.24 0.05 262);
+    --card-tile: oklch(0.3 0.07 262);
+    --card-accent: var(--brand-text);
+  }
+
+  .m-card[data-tone='neutral'] {
+    --card-ground: oklch(0.25 0.008 80);
+    --card-tile: oklch(0.32 0.01 80);
+    --card-accent: oklch(0.93 0.012 80);
+  }
+
+  .m-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--brand-text);
+  }
+
+  /* A placeholder for a fact Leuri has not given yet. */
+  .m-todo {
+    color: var(--brand-text);
+    text-decoration: underline dashed var(--brand-rule);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Timetable: the three stops of a project on one line. */
+  .m-route::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 1.5rem;
+    left: 5px;
+    width: 1px;
+    background: var(--rule-strong);
+  }
+
+  @media (min-width: 768px) {
+    .m-route::before {
+      top: 5px;
+      right: calc(33.333% - 21px);
+      bottom: auto;
+      left: 5px;
+      width: auto;
+      height: 1px;
+    }
+  }
+
+  /* Notebook: the column guides are the 12-column grid, drawn like the ruling of the page. */
+  .m-ruling {
+    --content-left: max(var(--wrap-pad), calc(50% - 600px));
+    position: relative;
+    isolation: isolate;
+  }
+
+  .m-ruling::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: var(--content-left);
+    right: var(--content-left);
+    pointer-events: none;
+    background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 4));
+  }
+
+  @media (min-width: 1024px) {
+    .m-ruling::before {
+      background-image: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 12));
+    }
+
+    /* The margin rule, where the notebook's margin column meets the text column. */
+    .m-ruling::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--content-left) + (100% - 2 * var(--content-left)) / 4);
+      width: 1px;
+      pointer-events: none;
+      background: var(--brand-rule);
+    }
+  }
+
+  /* Whatever carries text sits on the ground, so a guide never runs through a line. */
+  .m-ruling :is(h1, h2, h3, h4, p, li, dd, dt, header, .m-link):not(.m-btn) {
+    background: var(--background);
+  }
+
+  /* Contact sheet: two ruled edges with a regular tick, and frames between them. */
+  .m-sheet {
+    --edge: 1.375rem;
+    --cell-gap: 2rem;
+    --radius-plate: 0;
+    position: relative;
+    max-width: 1280px;
+    margin-inline: auto;
+    border-inline: 1px solid var(--rule-strong);
+  }
+
+  .m-sheet::before,
+  .m-sheet::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0 1px, transparent 1px 48px);
+  }
+
+  .m-sheet::before {
+    left: calc(var(--edge) / 2 - 5px);
+  }
+
+  .m-sheet::after {
+    right: calc(var(--edge) / 2 - 5px);
+  }
+
+  @media (min-width: 768px) {
+    .m-sheet {
+      --edge: 3rem;
+    }
+
+    .m-sheet::before,
+    .m-sheet::after {
+      width: 12px;
+    }
+
+    .m-sheet::before {
+      left: calc(var(--edge) / 2 - 6px);
+    }
+
+    .m-sheet::after {
+      right: calc(var(--edge) / 2 - 6px);
+    }
+  }
+
+  /* One rule, one weight, one colour; no radius; the accent only marks the active frame. */
+  .m-sheet .m-btn,
+  .m-sheet .m-chip {
+    border-radius: 0;
+  }
+
+  .m-sheet .m-cover {
+    border-color: var(--rule-strong);
+  }
+
+  .m-sheet .m-link {
+    color: var(--foreground);
+    text-decoration-color: var(--rule-strong);
+  }
+
+  .m-frame {
+    display: grid;
+    grid-template-columns: var(--edge) minmax(0, 1fr) var(--edge);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .m-frame[data-active] {
+    border-top-color: var(--brand-text);
+  }
+
+  .m-frame[data-active] .m-link {
+    color: var(--brand-text);
+    text-decoration-color: var(--brand-rule);
+  }
+
+  .m-cell {
+    position: relative;
+    padding-block: 1.25rem;
+    padding-inline: 0.875rem;
+  }
+
+  /* Stacked cells share a horizontal rule; side by side, one rule sits in the middle of the gap. */
+  .m-cell + .m-cell {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  @media (min-width: 1024px) {
+    .m-cell {
+      padding-block: 2rem;
+      padding-inline: 0;
+    }
+
+    .m-cell + .m-cell {
+      border-top: 0;
+    }
+
+    .m-cell + .m-cell::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: calc(var(--cell-gap) / -2);
+      width: 1px;
+      background: var(--rule-strong);
+    }
+  }
+
+  /* Touch surfaces */
+  .mock-root a,
+  .mock-root summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+
+  /* Browser surfaces */
+  .mock-root ::selection {
+    background: var(--brand);
+    color: oklch(0.17 0.03 262);
+  }
+
+  .mock-root :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 3px;
+  }
+}
