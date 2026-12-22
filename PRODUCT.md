@@ -19,7 +19,7 @@ The portfolio of Leuri Alonso at leurialonso.dev. It exists to position him as a
 
 ## Positioning
 
-One sentence a visitor can repeat: Leuri Alonso is a full-stack engineer in Rotterdam who builds React/Next.js products and Java/Spring backends, available for hire and for freelance projects. Banking-grade care from enterprise work at Sopra Steria, plus own products built end to end.
+One sentence a visitor can repeat: Leuri Alonso is a full-stack engineer in Rotterdam who builds React/Next.js products and Java/Spring backends, available for hire and for freelance projects, plus own products built end to end.
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ One sentence a visitor can repeat: Leuri Alonso is a full-stack engineer in Rott
 - Content lives in typed files in `src/data/`; components only render it.
 - English only. A Spanish version under `/es` is planned for later.
 - No prices on the site. Pricing is shared in the proposal after the intro call.
-- The enterprise banking project carries no CaixaBank name, logo, colours or screens until CaixaBank Tech's written consent exists (issue #61). Until then it uses the safe wording: "Sopra Steria, consultant for a major Spanish bank. Frontend features and maintenance for an enterprise banking web application used in several countries. Stack: Java, JSP, JavaScript."
+- The only wording about the work done for CaixaBank is the approved line inside the Sopra Steria experience entry: "Participated in ICT projects for CaixaBank (as a service provider)." Nothing else about those projects: no project entry, cover or link, no product, app, team or system names, no features or integrations, no metrics or results, no security findings, no architecture, tech stack, team size or client countries, and no logo, screenshot or brand colour (issue #61, Phase 3 Step 3.5).
 - No dependency, environment variable or third-party origin without Leuri's approval.
 
 Explicitly undecided:
@@ -55,7 +55,7 @@ Explicitly undecided:
 ## Evidence on Hand
 
 - `src/data/site.ts`: identity, job title, bio, positioning, tagline, availability, KvK, socials.
-- `src/data/projects.ts`: four projects. JobHunter (own product, featured, in progress, no release yet), inCV (client work, live on the App Store and Google Play, screenshot `public/projects/incv.png`), the enterprise banking project (client work, safe wording only), this site (open source).
+- `src/data/projects.ts`: three projects. JobHunter (own product, featured, in progress, no release yet), inCV (client work, live on the App Store and Google Play, screenshot `public/projects/incv.png`), this site (open source).
 - `src/data/services.ts`: four services (Starter website, Business website, Small automation, Custom web application), a Maintenance and support block, a three-step process, audience, working languages and the booking link.
 - `src/data/experience.ts`, `src/data/faq.ts`, `src/data/about.ts`, `src/data/techStack.ts`.
 - `public/cv.pdf`.
