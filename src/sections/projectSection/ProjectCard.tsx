@@ -54,11 +54,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
   return (
     <>
       <Card
-        className={cn(
-          'h-full group border transition-all hover:border-destructive/50',
-          !project.img && 'pt-0',
-          className
-        )}
+        className={cn('h-full group border transition-all hover:border-brand-text', !project.img && 'pt-0', className)}
       >
         {project.img ? (
           <Image
@@ -75,13 +71,13 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         <CardHeader>
           <div className="flex items-center gap-2">
             {project.tech.map((t) => (
-              <Badge key={t} variant="destructive" className="tracking-wide">
+              <Badge key={t} variant="outline" className="font-mono" translate="no">
                 <span>{t}</span>
               </Badge>
             ))}
           </div>
           <CardTitle>
-            <h3 className="text-xl font-bold transition-colors group-hover:text-destructive">{project.name}</h3>
+            <h3 className="text-xl font-bold transition-colors group-hover:text-brand-text">{project.name}</h3>
           </CardTitle>
           <CardDescription>
             <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
@@ -98,7 +94,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
               onClick={handleViewClick}
             >
               <span className="font-bold">View project</span>
-              <HugeiconsIcon icon={ArrowBigRight} strokeWidth={2.5} />
+              <HugeiconsIcon icon={ArrowBigRight} strokeWidth={2} />
             </a>
           ) : (
             <p className="text-sm text-muted-foreground">{project.label}</p>
@@ -133,7 +129,8 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
                           <HugeiconsIcon
                             icon={icon}
                             size={36}
-                            className="transition-all hover:text-destructive hover:scale-105"
+                            strokeWidth={2}
+                            className="transition-all hover:text-brand-text hover:scale-105"
                           />
                         </a>
                       }

@@ -75,8 +75,8 @@ const LinkButton = ({
         }
       }}
     >
-      <span className="tracking-wide">{label}</span>
-      {icon && <HugeiconsIcon icon={icon} className={iconSizes[iconSize]} strokeWidth={isLink ? 2 : 2.5} />}
+      <span>{label}</span>
+      {icon && <HugeiconsIcon icon={icon} className={iconSizes[iconSize]} strokeWidth={2} />}
     </a>
   );
 };

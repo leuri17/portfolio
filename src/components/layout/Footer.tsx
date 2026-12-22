@@ -12,15 +12,15 @@ const Footer = () => {
         <p className="text-muted-foreground text-sm">
           &copy; {new Date().getFullYear()} {site.name}
         </p>
-        <p className="text-ring/80 text-xs">Built with React &amp; TypeScript</p>
-        <div className="text-ring/80 text-xs flex flex-wrap justify-center items-center gap-x-4 gap-y-1 sm:justify-start md:gap-x-2">
+        <p className="text-muted-foreground text-xs">Built with React &amp; TypeScript</p>
+        <div className="text-muted-foreground text-xs flex flex-wrap justify-center items-center gap-x-4 gap-y-1 sm:justify-start md:gap-x-2">
           <p className="whitespace-nowrap">Based in {site.location}</p>
           <ListDot className="hidden md:inline-block" />
           <p className="whitespace-nowrap">{site.availability.roles}</p>
           <ListDot className="hidden md:inline-block" />
           <p className="whitespace-nowrap">{site.availability.freelance}</p>
         </div>
-        <p className="text-ring/80 text-xs">
+        <p className="text-muted-foreground text-xs">
           {site.kvk.name}, KvK {site.kvk.number}
         </p>
       </div>

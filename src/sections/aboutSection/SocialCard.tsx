@@ -15,7 +15,7 @@ const SocialCard = () => {
   return (
     <Card className="ring-0">
       <CardContent className="flex flex-col items-center md:items-baseline">
-        <p className="uppercase font-bold text-muted-foreground tracking-widest mb-4">Let&apos;s connect</p>
+        <p className="font-bold text-muted-foreground mb-4">Let&apos;s connect</p>
         <div className="flex items-center gap-2 text-muted-foreground sm:gap-4">
           <LinkButton href={site.socials.github} label="GitHub" variant="link" icon={GithubIcon} size="sm" />
           <ListDot />
@@ -23,7 +23,7 @@ const SocialCard = () => {
           <ListDot />
           <LinkButton href={`mailto:${site.email}`} label="Email" variant="link" icon={MailIcon} size="sm" />
           <Button variant="ghost" size="icon-sm" aria-label="Copy email address" onClick={copyEmail}>
-            <HugeiconsIcon icon={Copy01Icon} />
+            <HugeiconsIcon icon={Copy01Icon} strokeWidth={2} />
           </Button>
         </div>
       </CardContent>
