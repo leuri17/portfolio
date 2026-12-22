@@ -210,4 +210,105 @@
       padding-inline: 0;
     }
   }
+
+  /* A row of the sheet, drawn from inside the band: the rule runs edge to edge, the content stays on the column. */
+  .frame {
+    --cell-gap: 2rem;
+    margin-inline: calc(-1 * var(--edge) - 0.875rem);
+    padding-inline: calc(var(--edge) + 0.875rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .cell {
+    position: relative;
+    padding-block: 1rem;
+  }
+
+  /* Stacked cells share a horizontal rule; side by side, one rule sits in the middle of the gap. */
+  .cell + .cell {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  /* The display face: Instrument Serif, tight and balanced. */
+  .display {
+    font-family: var(--font-serif), Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) {
+    .frame {
+      margin-inline: calc(-1 * var(--edge));
+      padding-inline: var(--edge);
+    }
+
+    .cell {
+      padding-block: 2rem;
+    }
+
+    .cell + .cell {
+      border-top: 0;
+    }
+
+    .cell + .cell::before {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      left: calc(var(--cell-gap) / -2);
+      width: 1px;
+      background: var(--rule-strong);
+    }
+  }
+}
+
+/* Hero load-in: the headline words rise once, then the availability dot pulses three times.
+   The base styles stay visible, so nothing ships hidden and reduced motion gets the plain page. */
+.hero-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--brand-text);
+}
+
+.hero-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--brand-text);
+  opacity: 0;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes hero-ping {
+  from {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word {
+    animation: hero-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-dot::after {
+    animation: hero-ping 600ms ease-out 520ms 3;
+  }
 }
