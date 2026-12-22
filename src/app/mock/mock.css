@@ -21,8 +21,8 @@ body:has(.mock-root) > div > main {
     /* Brand, from Step 0: the banner cobalt and its lighter text grade. */
     --brand: oklch(0.62 0.19 260);
     --brand-text: oklch(0.72 0.15 255);
-    /* White labels reach 4.5:1 on this grade; on the banner cobalt they reach 3.7:1. */
-    --brand-fill: oklch(0.56 0.19 260);
+    /* Dark ink on the pinned cobalt reaches 5.13:1; white on it reaches only 3.73:1. */
+    --on-brand: oklch(0.17 0.03 262);
     --brand-rule: oklch(0.72 0.15 255 / 55%);
 
     /* Ground: the mock's proposal. data-ground switches it for comparison. */
@@ -37,7 +37,7 @@ body:has(.mock-root) > div > main {
     --wrap-pad: 1.25rem;
 
     /* The shadcn utilities keep working inside the mock. */
-    --primary: var(--brand-fill);
+    --primary: var(--brand);
     --primary-foreground: oklch(0.985 0.005 255);
     --ring: var(--brand-text);
     --border: var(--rule-strong);
@@ -111,12 +111,12 @@ body:has(.mock-root) > div > main {
   }
 
   .m-btn-primary {
-    background: var(--brand-fill);
-    color: var(--primary-foreground);
+    background: var(--brand);
+    color: var(--on-brand);
   }
 
   .m-btn-primary:hover {
-    box-shadow: inset 0 0 0 1px oklch(0.985 0.005 255 / 45%);
+    background: color-mix(in oklab, var(--brand) 88%, var(--on-brand));
   }
 
   .m-btn-quiet {
@@ -336,7 +336,7 @@ body:has(.mock-root) > div > main {
 
   .m-cell {
     position: relative;
-    padding-block: 1.25rem;
+    padding-block: 1rem;
     padding-inline: 0.875rem;
   }
 

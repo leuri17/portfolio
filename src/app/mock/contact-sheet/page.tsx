@@ -19,7 +19,7 @@ import {
 } from '../mockData';
 
 export const metadata = { title: 'Mock: Contact sheet' };
-export const viewport: Viewport = { themeColor: '#0A0F19' };
+export const viewport: Viewport = { themeColor: '#0E0F11' };
 
 const Rule = () => <span aria-hidden="true" />;
 /** On a phone the strip, the header and the cells share one left edge. */
@@ -29,7 +29,7 @@ export default function ContactSheetPage() {
   const featured = featuredProject;
 
   return (
-    <MockShell ground="cool">
+    <MockShell ground="neutral">
       <div className="m-sheet">
         <StatusStrip wrapClassName={band} />
         <HeaderRow wrapClassName={band} markOnlyOnPhone />
@@ -56,7 +56,9 @@ export default function ContactSheetPage() {
                 <PrimaryLink href="#work">See my work</PrimaryLink>
                 <QuietLink href="#services">Start a project</QuietLink>
               </div>
-              <p className="m-mono mt-8 text-xs leading-relaxed text-muted-foreground">{site.knowsAbout.join(' · ')}</p>
+              <p className="m-mono mt-8 hidden text-xs leading-relaxed text-muted-foreground lg:block">
+                {site.knowsAbout.join(' · ')}
+              </p>
             </div>
           </div>
           <Rule />
@@ -85,7 +87,7 @@ export default function ContactSheetPage() {
                     sizes="(min-width: 1280px) 656px, (min-width: 1024px) 50vw, calc(100vw - 5.25rem)"
                   />
                 </div>
-                <div className="m-cell max-lg:py-5 lg:flex lg:flex-col lg:justify-center">
+                <div className="m-cell max-lg:py-4 lg:flex lg:flex-col lg:justify-center">
                   <Meta project={featured} className="text-foreground" />
                   <h3 className="m-display mt-3 text-[2.5rem] sm:text-[3rem]">{featured.name}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{featured.description}</p>
@@ -108,13 +110,14 @@ export default function ContactSheetPage() {
             <ul className="grid lg:grid-cols-3 lg:gap-x-(--cell-gap)">
               {otherProjects.map((project) => (
                 <li key={project.slug} className="m-cell">
-                  <Cover
-                    project={project}
-                    sizes="(min-width: 1280px) 363px, (min-width: 1024px) 27vw, calc(100vw - 5.25rem)"
-                  />
-                  <Meta project={project} className="mt-3" stacked />
-                  <h3 className="m-display mt-1.5 text-2xl">{project.name}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                  <div className="grid grid-cols-[2fr_3fr] items-start gap-x-3 lg:block">
+                    <Cover project={project} sizes="(min-width: 1280px) 363px, (min-width: 1024px) 27vw, 120px" />
+                    <div className="lg:mt-3">
+                      <Meta project={project} stacked />
+                      <h3 className="m-display mt-1.5 text-xl lg:text-2xl">{project.name}</h3>
+                    </div>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground lg:mt-1.5">{project.description}</p>
                   <Chips tech={project.tech} className="mt-3" />
                   {project.links.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
@@ -154,7 +157,7 @@ export default function ContactSheetPage() {
                 {serviceList.map((service) => (
                   <li
                     key={service.id}
-                    className="border-b border-(--rule-strong) py-5 first:pt-0 last:border-b-0 last:pb-0"
+                    className="border-b border-(--rule-strong) py-4 first:pt-0 last:border-b-0 last:pb-0 lg:py-5"
                   >
                     <h3 className="m-display text-2xl">{service.name}</h3>
                     <p className="m-mono mt-1.5 text-xs leading-snug text-pretty text-muted-foreground">
@@ -181,8 +184,10 @@ export default function ContactSheetPage() {
             <ol className="grid lg:grid-cols-3 lg:gap-x-(--cell-gap)">
               {processSteps.map((step, index) => (
                 <li key={step.name} className="m-cell">
-                  <p className="m-mono text-xs text-muted-foreground">{index + 1}</p>
-                  <h4 className="mt-1 font-medium">{step.name}</h4>
+                  <h4 className="flex items-baseline gap-2 font-medium">
+                    <span className="m-mono text-xs text-muted-foreground">{index + 1}</span>
+                    {step.name}
+                  </h4>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
                 </li>
               ))}

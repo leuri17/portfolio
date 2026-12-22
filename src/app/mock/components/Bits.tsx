@@ -97,12 +97,20 @@ export const SectionLabel = ({
   </div>
 );
 
-export const Chips = ({ tech, className }: { tech: string[]; className?: string }) => (
-  <ul className={cn('flex flex-wrap gap-1.5', className)}>
-    {tech.map((item) => (
-      <li key={item} className="m-chip" translate="no">
-        {item}
-      </li>
-    ))}
-  </ul>
-);
+export const Chips = ({ tech, className }: { tech: string[]; className?: string }) => {
+  const pairs = Array.from({ length: Math.ceil(tech.length / 2) }, (_, index) => tech.slice(index * 2, index * 2 + 2));
+
+  return (
+    <ul className={cn('flex flex-wrap gap-1.5', className)}>
+      {pairs.map((pair) => (
+        <li key={pair.join('|')} className="flex gap-1.5" translate="no">
+          {pair.map((item) => (
+            <span key={item} className="m-chip">
+              {item}
+            </span>
+          ))}
+        </li>
+      ))}
+    </ul>
+  );
+};
