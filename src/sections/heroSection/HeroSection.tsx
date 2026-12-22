@@ -35,7 +35,7 @@ const HeroSection = () => {
           {site.jobTitle}
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 md:text-2xl">
-          {site.tagline} Professional experience since {site.careerStartYear}, including enterprise banking platforms.
+          {site.tagline} Professional experience since {site.careerStartYear}.
         </p>
         <div className="flex flex-col gap-4 items-center sm:flex-row sm:gap-6">
           <LinkButton

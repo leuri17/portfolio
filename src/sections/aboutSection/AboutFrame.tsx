@@ -13,12 +13,15 @@ const AboutFrame = () => {
           <span className="text-accent-foreground font-bold">scalable and maintainable</span> solutions in enterprise
           environments.
         </p>
-        <p className="mb-12">
-          Experience in the banking sector taught me the importance of{' '}
+        <p className="mb-6">
+          I collaborate in Agile teams, working closely with developers, QA engineers and product managers to deliver
+          robust software. I focus on writing clean, maintainable code and building systems that are reliable, scalable
+          and easy to evolve over time. I care about{' '}
           <span className="text-accent-foreground font-bold">security, performance and reliability</span> when building
-          software at scale. I collaborate in Agile teams, working closely with developers, QA engineers and product
-          managers to deliver robust software. I focus on writing clean, maintainable code and building systems that are
-          reliable, scalable and easy to evolve over time.
+          software at scale. I started as a junior tester, so I test my own work and review code with that lens.
+        </p>
+        <p className="mb-12">
+          I ship end to end: my own desktop app, a client app published on both stores, and this site, open source.
         </p>
       </div>
       <dl className="mb-12 grid gap-6 sm:grid-cols-2">

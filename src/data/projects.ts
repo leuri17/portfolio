@@ -61,19 +61,6 @@ const projectEntries: ProjectEntry[] = [
     },
   },
   {
-    slug: 'enterprise-banking',
-    name: 'Enterprise banking web application',
-    description:
-      'Sopra Steria, consultant for a major Spanish bank. Frontend features and maintenance for an enterprise banking web application used in several countries. Stack: Java, JSP, JavaScript.',
-    kind: 'client',
-    role: 'Full-Stack Engineer',
-    year: 'Jan 2025 – Dec 2026',
-    status: 'live',
-    tech: ['Java', 'JSP', 'JavaScript'],
-    links: {},
-    label: projectKindLabels.client,
-  },
-  {
     slug: 'portfolio',
     name: 'leurialonso.dev',
     description:

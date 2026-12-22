@@ -9,10 +9,10 @@ export const experienceList: Experience[] = [
     shortDescription:
       'Develops and maintains enterprise web applications, implements frontend features, integrates with Java/Spring APIs, works in Agile teams and supports production systems.',
     highlights: [
-      'Built frontend features for CaixaBank Now International, a corporate banking platform serving clients in the UK, Poland, Germany, France, Italy and Morocco.',
-      'Implemented Verification of Payee, integrating backend services for payee identity validation.',
-      'Diagnosed and fixed a performance bottleneck on the contacts list page, cutting load time from 2–3 minutes to under one second.',
-      'Managed deployments and production support, shipping a release about once a week and resolving user-reported incidents.',
+      'Participated in ICT projects for CaixaBank (as a service provider).',
+      'Android developer on the first version of inCV, a React Native app published on the App Store and Google Play; customised shared components so they fit the client and work on both platforms.',
+      'Maintained and debugged a Java and Spring-based internal application, investigating issues and implementing fixes.',
+      'Worked with Spring Framework on a client project, and built REST APIs and SQL through a full-stack training project.',
     ],
   },
   {
@@ -22,7 +22,7 @@ export const experienceList: Experience[] = [
     initDate: 'Jan 2023',
     finishDate: 'Apr 2023',
     shortDescription:
-      'Performed manual testing of enterprise applications. Identified and validated bugs in collaboration with development teams.',
+      'Executed manual test cases and reviewed documentation for enterprise web applications; identified, reported and validated bugs in collaboration with development teams.',
   },
   {
     title: 'Full-Stack Developer (Paid Training Program)',

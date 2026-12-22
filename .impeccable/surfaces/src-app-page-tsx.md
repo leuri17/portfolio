@@ -11,7 +11,7 @@ Home page of leurialonso.dev, the real one (Steps 4 to 6 build it). Mode: Experi
 
 ## Audience, job, action, proof
 
-Recruiters and hiring managers checking whether the engineering is real, often on a phone from LinkedIn. Freelance clients checking reliability and how a project starts. Action: book the 20-minute intro call, write, or open a case study. Proof: four projects (JobHunter, inCV, the enterprise banking project in #61 wording, this site), four services with durations, a three-step process. Constraints: no CaixaBank name, logo, colours or screens; no invented facts or numbers; content lives in `src/data/`; dark theme only; readable without JavaScript.
+Recruiters and hiring managers checking whether the engineering is real, often on a phone from LinkedIn. Freelance clients checking reliability and how a project starts. Action: book the 20-minute intro call, write, or open a case study. Proof: three projects (JobHunter, inCV, this site), four services with durations, a three-step process. Constraints: the only mention of the CaixaBank work is the approved line in the experience entry, with no project entry, cover, logo, colours or screens; no invented facts or numbers; content lives in `src/data/`; dark theme only; readable without JavaScript.
 
 ## Chosen direction and memorable moment
 
@@ -27,9 +27,9 @@ THESIS: The home page is a contact sheet: every fact sits in a ruled frame, and 
 
 OWN-WORLD: Near-black neutral ground (#0E0F11), warm off-white ink, hairline rules at one weight and one colour, square corners, a ruled edge with a regular tick down both sides. Instrument Serif for names, Geist for sentences, Geist Mono for data. One cobalt (#3A81F6) for the active frame's top rule, links, the status dot and the primary button's fill, with dark ink on that fill. No shadows, no fills as separators, no radius.
 
-STORY: The visitor reads the name, the role and one sentence of what he builds, then the work in frames: JobHunter active, three more beside it. Services with their durations follow, then how a project runs in three steps. They believe the work is real and the process is plain, and they book a call or write.
+STORY: The visitor reads the name, the role and one sentence of what he builds, then the work in frames: JobHunter active, two more beside it. Services with their durations follow, then how a project runs in three steps. They believe the work is real and the process is plain, and they book a call or write.
 
-FIRST VIEWPORT: Desktop 1440 × 900: a full-width status strip in mono; a header with the LA tile, the wordmark, three links and "Start a project" at the right; a hero frame split 7/5 by a vertical rule, the name in two lines at 96 px serif on the left with the role and location under it, and on the right the tagline, "See my work" (cobalt, dark ink) and "Start a project"; below, the "Selected work" band and the top of the active frame with JobHunter's 16:10 cover. Phone 390 × 844: the same order; the mark alone in the header; the three small projects show the cover beside label and title.
+FIRST VIEWPORT: Desktop 1440 × 900: a full-width status strip in mono; a header with the LA tile, the wordmark, three links and "Start a project" at the right; a hero frame split 7/5 by a vertical rule, the name in two lines at 96 px serif on the left with the role and location under it, and on the right the tagline, "See my work" (cobalt, dark ink) and "Start a project"; below, the "Selected work" band and the top of the active frame with JobHunter's 16:10 cover. Phone 390 × 844: the same order; the mark alone in the header; the two small projects show the cover beside label and title.
 
 FORM: film-strip contact sheet (dealt challenger 5, catalog cinema-cinematography-editing-hand-processed-film-bloom); seed: bf4fe0810f4486f5.
 
