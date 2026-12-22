@@ -26,7 +26,6 @@
     "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "embla-carousel-react": "^8.6.0",
     "framer-motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",

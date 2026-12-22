@@ -2,12 +2,15 @@ export type ProjectKind = 'own' | 'client' | 'oss';
 
 export type ProjectStatus = 'live' | 'beta' | 'in-progress' | 'archived';
 
+/** External URLs; every one of them opens in a new tab. */
 export type ProjectLinks = {
   live?: string;
   repo?: string;
   appStore?: string;
   playStore?: string;
 };
+
+export type ProjectLinkKey = keyof ProjectLinks;
 
 export type ProjectCaseStudy = {
   problem: string;
@@ -17,7 +20,12 @@ export type ProjectCaseStudy = {
   outcome: string;
 };
 
-export type Project = {
+/** A 16:10 cover: a screenshot, or the placeholder tile that stands in until the social card of step 6b exists. */
+export type ProjectCover =
+  | { type: 'image'; src: string; alt: string; width: number; height: number }
+  | { type: 'card'; monogram: string; tone: 'brand' | 'neutral' };
+
+type ProjectFields = {
   /** URL segment for the `/work/[slug]` pages of phase 3. */
   slug: string;
   name: string;
@@ -32,13 +40,16 @@ export type Project = {
   tech: string[];
   /** Two or three verified results. Omitted while there is none. */
   highlights?: string[];
-  links: ProjectLinks;
   /** Notes for the case-study pages; `role`, `tech` and `highlights` complete them. Omitted while a project has no page. */
   caseStudy?: ProjectCaseStudy;
-  /** Replaces the "View project" button on a project without a `clickAction`. */
-  label?: string;
-  img?: string;
-  /** Describes what the image shows; required whenever `img` is set. */
-  imgAlt?: string;
-  clickAction?: { type: 'web'; url: string } | { type: 'app'; androidUrl: string; iosUrl: string } | { type: 'none' };
+  cover: ProjectCover;
 };
+
+/** A card is one link, so `primaryLink` names a key that `links` has to hold. */
+export type Project = ProjectFields &
+  (
+    | { links: ProjectLinks & { live: string }; primaryLink: 'live' }
+    | { links: ProjectLinks & { repo: string }; primaryLink: 'repo' }
+    | { links: ProjectLinks & { appStore: string }; primaryLink: 'appStore' }
+    | { links: ProjectLinks & { playStore: string }; primaryLink: 'playStore' }
+  );

@@ -168,17 +168,18 @@
     position: absolute;
     z-index: -1;
     inset-block: 0;
-    width: 10px;
+    width: 6px;
     pointer-events: none;
-    background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0 1px, transparent 1px 48px);
+    /* A tick, never a rule: one hairline at the quiet weight, so it cannot pass for the rule of a frame it lands beside. */
+    background-image: repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 48px);
   }
 
   .sheet::before {
-    left: calc(var(--edge) / 2 - 5px);
+    left: calc(var(--edge) / 2 - 3px);
   }
 
   .sheet::after {
-    right: calc(var(--edge) / 2 - 5px);
+    right: calc(var(--edge) / 2 - 3px);
   }
 
   .band {
@@ -189,19 +190,6 @@
   @media (min-width: 768px) {
     .sheet {
       --edge: 3rem;
-    }
-
-    .sheet::before,
-    .sheet::after {
-      width: 12px;
-    }
-
-    .sheet::before {
-      left: calc(var(--edge) / 2 - 6px);
-    }
-
-    .sheet::after {
-      right: calc(var(--edge) / 2 - 6px);
     }
   }
 
@@ -260,6 +248,47 @@
       width: 1px;
       background: var(--rule-strong);
     }
+  }
+
+  /* A 16:10 project cover. The tile stands in for a project without a screenshot until step 6b builds the social card. */
+  .cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    container-type: inline-size;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--rule-strong);
+    background: var(--plate);
+  }
+
+  .cover[data-tone='brand'] {
+    --cover-ground: oklch(0.24 0.05 262);
+    --cover-tile: oklch(0.3 0.07 262);
+    --cover-accent: var(--brand-text);
+    background: var(--cover-ground);
+  }
+
+  .cover[data-tone='neutral'] {
+    --cover-ground: oklch(0.25 0.008 80);
+    --cover-tile: oklch(0.32 0.01 80);
+    --cover-accent: oklch(0.93 0.012 80);
+    background: var(--cover-ground);
+  }
+
+  .cover-tile {
+    display: grid;
+    aspect-ratio: 1;
+    height: 36cqw;
+    place-items: center;
+    border: 1px solid var(--cover-accent);
+    background: var(--cover-tile);
+    color: var(--cover-accent);
+    font-size: 18cqw;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
   }
 }
 

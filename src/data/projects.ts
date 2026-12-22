@@ -1,4 +1,4 @@
-import type { Project, ProjectKind, ProjectLinks } from '@/types/project';
+import type { Project, ProjectKind, ProjectLinkKey, ProjectStatus } from '@/types/project';
 
 export const projectKindLabels: Record<ProjectKind, string> = {
   own: 'Own product',
@@ -6,9 +6,27 @@ export const projectKindLabels: Record<ProjectKind, string> = {
   oss: 'Open source',
 };
 
-type ProjectEntry = Omit<Project, 'clickAction'>;
+export const projectStatusLabels: Record<ProjectStatus, string> = {
+  live: 'Live',
+  beta: 'Beta',
+  'in-progress': 'In progress',
+  archived: 'Archived',
+};
 
-const projectEntries: ProjectEntry[] = [
+export const projectLinkLabels: Record<ProjectLinkKey, string> = {
+  live: 'Visit site',
+  repo: 'View on GitHub',
+  appStore: 'App Store',
+  playStore: 'Google Play',
+};
+
+/** The one link a card points at, with the label that names its destination. */
+export const primaryLinkFor = (project: Project) => ({
+  href: project.links[project.primaryLink],
+  label: projectLinkLabels[project.primaryLink],
+});
+
+export const projectList: Project[] = [
   {
     slug: 'jobhunter',
     name: 'JobHunter',
@@ -21,6 +39,8 @@ const projectEntries: ProjectEntry[] = [
     featured: true,
     tech: ['Tauri 2', 'React', 'TypeScript', 'Fastify'],
     links: { repo: 'https://github.com/leuri17/jobhunter' },
+    primaryLink: 'repo',
+    cover: { type: 'card', monogram: 'JH', tone: 'brand' },
     caseStudy: {
       problem:
         'LinkedIn returns far more listings than one person can read, and judging each one against a CV by hand is slow. JobHunter collects the public search results for the queries you choose, keeps them in a local database and ranks the survivors against your profile.',
@@ -46,9 +66,14 @@ const projectEntries: ProjectEntry[] = [
       appStore: 'https://apps.apple.com/bo/app/incv/id6449279005?l=en-GB',
       playStore: 'https://play.google.com/store/apps/details?id=com.soprasteria.incv&hl=es_US',
     },
-    img: 'incv.png',
-    imgAlt:
-      'inCV mobile app: the introduction screen, the list of CV sections to fill in, the preview of the finished CV and the personal details form, shown in Spanish.',
+    primaryLink: 'appStore',
+    cover: {
+      type: 'image',
+      src: '/projects/incv.png',
+      alt: 'inCV mobile app: the introduction screen, the list of CV sections to fill in, the preview of the finished CV and the personal details form, shown in Spanish.',
+      width: 1875,
+      height: 951,
+    },
     caseStudy: {
       problem:
         'The work covered the first version of inCV: a guided, accessible flow for building a professional CV on a phone.',
@@ -71,6 +96,8 @@ const projectEntries: ProjectEntry[] = [
     status: 'live',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
     links: { live: 'https://leurialonso.dev', repo: 'https://github.com/leuri17/portfolio' },
+    primaryLink: 'repo',
+    cover: { type: 'card', monogram: 'LA', tone: 'brand' },
     caseStudy: {
       problem:
         'The site read as a job-hunting page: one own project, a carousel that hid two of three projects and almost no SEO metadata. The revamp repositions it as the portfolio of a full-stack engineer who can be hired or contracted.',
@@ -84,15 +111,7 @@ const projectEntries: ProjectEntry[] = [
   },
 ];
 
-/** The carousel's single button. Phase 3 drops `clickAction` and renders `links` itself. */
-const clickActionFor = (links: ProjectLinks): Project['clickAction'] => {
-  if (links.live) return { type: 'web', url: links.live };
-  if (links.repo) return { type: 'web', url: links.repo };
-  if (links.appStore && links.playStore) return { type: 'app', iosUrl: links.appStore, androidUrl: links.playStore };
-  return undefined;
-};
+const years = projectList.flatMap((project) => project.year.match(/\d{4}/g) ?? []).map(Number);
 
-export const projectList: Project[] = projectEntries.map((project) => ({
-  ...project,
-  clickAction: clickActionFor(project.links),
-}));
+/** "3 projects, 2023–2026", read from the data. The joins keep it on one line. */
+export const projectSummary = `${projectList.length}\u00a0projects, ${Math.min(...years)}–\u2060${Math.max(...years)}`;
