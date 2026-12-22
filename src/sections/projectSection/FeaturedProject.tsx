@@ -21,7 +21,7 @@ const FeaturedProject = ({ project }: { project: Project }) => {
         <span aria-hidden="true" className="hidden w-px justify-self-center bg-rule-strong lg:block" />
 
         <div className="border-t border-rule-strong py-4 lg:flex lg:flex-col lg:justify-center lg:border-t-0 lg:py-8">
-          <ProjectMeta project={project} className="text-foreground" />
+          <ProjectMeta project={project} stacked className="text-foreground" />
           <h3 className="display mt-3 text-[2.5rem] sm:text-[3rem]">
             <a
               href={href}
