@@ -6,7 +6,7 @@ const [firstName, ...restName] = site.alternateName.split(' ');
 
 const HeroSection = () => {
   return (
-    <section className="frame border-b border-rule-strong" aria-labelledby="hero-title">
+    <section className="frame" aria-labelledby="hero-title">
       <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-(--cell-gap)">
         <div className="cell">
           <h1 id="hero-title">
