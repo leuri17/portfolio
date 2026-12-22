@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local planning documents
 /docs/
+
+# local impeccable design-skill state
+/.impeccable/
