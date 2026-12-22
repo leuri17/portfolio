@@ -1,34 +1,45 @@
-import { GithubIcon, LinkedinIcon } from '@hugeicons/core-free-icons';
-
 import { site } from '@/data/site';
+import { cn } from '@/lib/utils';
 
-import LinkButton from '../ui/LinkButton';
-
-type navLink = {
+type NavLink = {
   label: string;
   href: string;
-  icon?: typeof GithubIcon;
-  external?: boolean;
+  download?: string;
 };
 
-export const navLinks: Array<navLink> = [
-  { label: 'Projects', href: '#projects' },
+export const navLinks: NavLink[] = [
+  { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
-  { label: 'GitHub', href: site.socials.github, icon: GithubIcon, external: true },
-  { label: 'LinkedIn', href: site.socials.linkedin, icon: LinkedinIcon, external: true },
+  { label: 'CV', href: '/cv.pdf', download: 'Leuri Alonso - Resume.pdf' },
 ];
 
-const Navbar = () => {
+export const socialLinks: NavLink[] = [
+  { label: 'GitHub', href: site.socials.github },
+  { label: 'LinkedIn', href: site.socials.linkedin },
+];
+
+const Navbar = ({ activeHref }: { activeHref?: string }) => {
   return (
-    <nav className="hidden md:block">
-      <ul className="gap-6 flex items-center text-sm font-medium text-muted-foreground lg:gap-10">
-        {navLinks.map((link) => (
-          <li key={link.href}>
-            <LinkButton href={link.href} variant="link" label={link.label} icon={link.icon} />
-          </li>
-        ))}
-      </ul>
+    <nav aria-label="Primary" className="hidden items-center gap-7 text-sm md:flex">
+      {navLinks.map((link) => {
+        const active = activeHref === link.href;
+
+        return (
+          <a
+            key={link.href}
+            href={link.href}
+            download={link.download}
+            aria-current={active ? 'location' : undefined}
+            className={cn(
+              'whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground',
+              active && 'text-foreground underline decoration-brand-text decoration-2 underline-offset-8'
+            )}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
   );
 };

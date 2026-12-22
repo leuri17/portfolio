@@ -117,6 +117,12 @@
     @apply font-sans;
     color-scheme: dark;
     scrollbar-color: var(--rule-strong) transparent;
+    /* The sticky header is about 76px tall; this keeps anchors and keyboard focus clear of it. */
+    scroll-padding-top: 6rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-text);
+    outline-offset: 3px;
   }
   h1,
   h2,
@@ -142,5 +148,66 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Contact sheet: two ruled edges with a regular tick, and the band every row shares. */
+@layer components {
+  .sheet {
+    --edge: 1.375rem;
+    position: relative;
+    isolation: isolate;
+    max-width: 80rem;
+    margin-inline: auto;
+    border-inline: 1px solid var(--rule-strong);
+  }
+
+  .sheet::before,
+  .sheet::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    width: 10px;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0 1px, transparent 1px 48px);
+  }
+
+  .sheet::before {
+    left: calc(var(--edge) / 2 - 5px);
+  }
+
+  .sheet::after {
+    right: calc(var(--edge) / 2 - 5px);
+  }
+
+  .band {
+    margin-inline: var(--edge);
+    padding-inline: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .sheet {
+      --edge: 3rem;
+    }
+
+    .sheet::before,
+    .sheet::after {
+      width: 12px;
+    }
+
+    .sheet::before {
+      left: calc(var(--edge) / 2 - 6px);
+    }
+
+    .sheet::after {
+      right: calc(var(--edge) / 2 - 6px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .band {
+      padding-inline: 0;
+    }
   }
 }

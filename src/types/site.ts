@@ -14,6 +14,7 @@ export type Site = {
   positioning: string;
   tagline: string;
   availability: { roles: string; freelance: string };
+  now: string;
   kvk: { name: string; number: string };
   socials: {
     github: string;

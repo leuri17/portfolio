@@ -1,51 +1,64 @@
 'use client';
 
-import { DownloadIcon, Menu01Icon } from '@hugeicons/core-free-icons';
+import { Menu01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
+import { useRef, type KeyboardEvent } from 'react';
 
-import LinkButton from '@/components/ui/LinkButton';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-import { navLinks } from './Navbar';
+import { navLinks, socialLinks } from './Navbar';
 
+/** A native disclosure, so the phone menu opens without JavaScript. */
 const MobileMenu = () => {
+  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
+
+  const close = () => detailsRef.current?.removeAttribute('open');
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDetailsElement>) => {
+    if (event.key !== 'Escape') return;
+    close();
+    summaryRef.current?.focus();
+  };
+
   return (
-    <Sheet>
-      <SheetTrigger
-        render={<Button variant="ghost" size="icon-lg" className="size-11 md:hidden" aria-label="Open menu" />}
+    <details ref={detailsRef} onKeyDown={handleKeyDown} className="relative md:hidden">
+      <summary
+        ref={summaryRef}
+        aria-label="Menu"
+        className={cn(
+          buttonVariants({ variant: 'outline', size: 'icon-lg' }),
+          'size-11 list-none [&::-webkit-details-marker]:hidden'
+        )}
       >
-        <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} />
-      </SheetTrigger>
-      <SheetContent>
-        <SheetTitle className="sr-only">Menu</SheetTitle>
-        <nav aria-label="Mobile" className="p-6 pt-16">
-          <ul className="flex flex-col items-start gap-1">
-            {navLinks.map((link) => (
+        <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} className="size-5" aria-hidden="true" />
+      </summary>
+
+      <nav aria-label="Mobile">
+        <ul className="absolute top-full right-0 z-50 mt-2 w-52 border border-rule-strong bg-background p-1">
+          {[...navLinks, ...socialLinks].map((link) => {
+            const external = link.href.startsWith('http');
+
+            return (
               <li key={link.href}>
-                <SheetClose
-                  render={<LinkButton href={link.href} variant="link" label={link.label} icon={link.icon} size="lg" />}
-                />
+                <a
+                  href={link.href}
+                  download={link.download}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  onClick={close}
+                  className="flex min-h-11 items-center px-3 text-sm text-muted-foreground hover:bg-plate hover:text-foreground"
+                >
+                  {link.label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
+                </a>
               </li>
-            ))}
-            <li>
-              <SheetClose
-                render={
-                  <LinkButton
-                    href="/cv.pdf"
-                    download="Leuri Alonso - Resume.pdf"
-                    variant="link"
-                    label="Resume"
-                    icon={DownloadIcon}
-                    size="lg"
-                  />
-                }
-              />
-            </li>
-          </ul>
-        </nav>
-      </SheetContent>
-    </Sheet>
+            );
+          })}
+        </ul>
+      </nav>
+    </details>
   );
 };
 
