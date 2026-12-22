@@ -1,31 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- The letters are the same path as src/app/icon.svg. Typeset in Figtree (400 and 800); rsvg-convert falls back to another font when Figtree is not installed for fontconfig. -->
-  <defs>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9F0712"/>
-      <stop offset="1" stop-color="#FF6467"/>
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9F0712"/>
-      <stop offset="1" stop-color="#FF6467"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#0A0A0A"/>
-  <g transform="translate(784 155) scale(5)">
-    <rect width="64" height="64" rx="14" fill="url(#mark)"/>
+  <!-- The mark is the same geometry as src/app/icon.svg. Typeset in Instrument Serif, Geist and Geist Mono; rsvg-convert falls back to another font when they are not installed for fontconfig. -->
+  <rect width="1200" height="630" fill="#0E0F11" />
+  <g transform="translate(704 115) scale(6.25)">
+    <rect width="64" height="64" fill="#3A81F6" />
     <path
-      d="M9.83 16v32h12M54 48L44 16L34 48M37.6 40.5h12.8"
-      fill="none"
-      stroke="#FFFFFF"
-      stroke-width="7"
-      stroke-linecap="round"
-      stroke-linejoin="round"
+      fill="#FFFFFF"
+      fill-rule="evenodd"
+      d="M6 12H15V43H22V52H6ZM38.35 12H47.65L58 52H48.7L47.15 46H38.85L37.3 52H28ZM43 29.96L40.4 40H45.6Z"
     />
   </g>
-  <g font-family="Figtree" font-weight="800" font-size="128" letter-spacing="-3" fill="#FAFAFA">
-    <text x="96" y="240">LEURI</text>
-    <text x="96" y="362">ALONSO</text>
+  <g font-family="Instrument Serif" font-size="190" fill="#EFEAE2">
+    <text x="96" y="236">Leuri</text>
+    <text x="96" y="406">Alonso</text>
   </g>
-  <rect x="96" y="396" width="120" height="8" rx="4" fill="url(#bar)"/>
-  <text x="96" y="456" font-family="Figtree" font-weight="400" font-size="34" letter-spacing="1.5" fill="#A1A1A1">FULL-STACK ENGINEER</text>
+  <text x="96" y="472" font-family="Geist" font-size="36" fill="#D5D0C8">Full-stack engineer</text>
+  <text x="96" y="518" font-family="Geist Mono" font-size="24" fill="#A9A49B">leurialonso.dev</text>
 </svg>

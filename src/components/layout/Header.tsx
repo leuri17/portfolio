@@ -1,8 +1,8 @@
 'use client';
 
-import { CommandLineIcon, DownloadIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { DownloadIcon } from '@hugeicons/core-free-icons';
 
+import BrandMark from './BrandMark';
 import MobileMenu from './MobileMenu';
 import Navbar from './Navbar';
 
@@ -12,9 +12,7 @@ const Header = () => {
   return (
     <header id="top" className="flex items-center justify-between pt-8">
       <a href="#top" className="flex items-center gap-3 group">
-        <div className="bg-primary size-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-105">
-          <HugeiconsIcon icon={CommandLineIcon} strokeWidth={2} />
-        </div>
+        <BrandMark className="size-10 transition-transform group-hover:scale-105" />
 
         <span className="text-lg font-bold leading-5 line-clamp-2">
           Leuri <span className="md:block">Alonso</span>
