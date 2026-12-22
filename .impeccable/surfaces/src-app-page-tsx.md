@@ -19,7 +19,7 @@ Contact sheet, chosen by Leuri on 22 Dec 2026 from three built mocks (PR #75, ne
 
 ## Unresolved decisions
 
-The "now" sentence of the status line. Real 16:10 covers (Step 6b). The wordmark beside the mark on a phone.
+Real 16:10 covers (Step 6b).
 
 ## Direction contract
 
