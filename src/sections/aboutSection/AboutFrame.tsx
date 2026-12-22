@@ -14,11 +14,9 @@ const AboutFrame = () => {
           environments.
         </p>
         <p className="mb-12">
-          Experience in the banking sector taught me the importance of{' '}
-          <span className="text-accent-foreground font-bold">security, performance and reliability</span> when building
-          software at scale. I collaborate in Agile teams, working closely with developers, QA engineers and product
-          managers to deliver robust software. I focus on writing clean, maintainable code and building systems that are
-          reliable, scalable and easy to evolve over time.
+          I collaborate in Agile teams, working closely with developers, QA engineers and product managers to deliver
+          robust software. I focus on writing clean, maintainable code and building systems that are reliable, scalable
+          and easy to evolve over time.
         </p>
       </div>
       <dl className="mb-12 grid gap-6 sm:grid-cols-2">
