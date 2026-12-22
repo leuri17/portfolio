@@ -1,63 +1,53 @@
-'use client';
+import { buttonVariants } from '@/components/ui/button';
+import { availabilityLine, site } from '@/data/site';
+import { cn } from '@/lib/utils';
 
-import { ArrowBigDown, LocationIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
-
-import LinkButton from '@/components/ui/LinkButton';
-import ListDot from '@/components/ui/ListDot';
-import PingDot from '@/components/ui/PingDot';
-import Section from '@/components/ui/Section';
-
-import { Badge } from '@/components/ui/badge';
-import { site } from '@/data/site';
+const [firstName, ...restName] = site.alternateName.split(' ');
 
 const HeroSection = () => {
   return (
-    <Section className="pt-12">
-      <div className="flex flex-col items-center gap-4 mb-2 sm:mb-10 sm:flex-row">
-        <Badge variant={'secondary'} className="font-semibold px-3 py-4.5">
-          <HugeiconsIcon icon={LocationIcon} strokeWidth={2} className="text-brand-text" />
-          <span>Based in {site.location}</span>
-        </Badge>
+    <section className="frame border-b border-rule-strong" aria-labelledby="hero-title">
+      <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-(--cell-gap)">
+        <div className="cell">
+          <h1 id="hero-title">
+            <span className="display block text-[3.5rem] sm:text-[5rem] lg:text-[6rem]">
+              <span className="hero-word inline-block">{firstName}</span> <br />
+              <span className="hero-word inline-block" style={{ animationDelay: '40ms' }}>
+                {restName.join(' ')}
+              </span>
+            </span>{' '}
+            <span
+              className="hero-word mt-3 block text-xl text-muted-foreground sm:text-2xl"
+              style={{ animationDelay: '80ms' }}
+            >
+              {site.jobTitle} since&nbsp;{site.careerStartYear}
+            </span>
+          </h1>
+          <p className="mt-5 font-mono text-[0.8125rem] leading-[1.45] text-muted-foreground">
+            {site.location}, {site.country}
+          </p>
+        </div>
 
-        <Badge variant={'outline'} className="h-auto max-w-full flex-wrap text-center text-xs px-3 py-2.5 gap-1.5">
-          <PingDot />
-          <span>{site.availability.roles}</span>
-          {/* 389px: below this the chip (334px wide) no longer fits on one line. */}
-          <ListDot className="max-[389px]:hidden -mx-0.5" />
-          <span className="max-[389px]:basis-full">{site.availability.freelance}</span>
-        </Badge>
-      </div>
-
-      <div className="text-center sm:text-left">
-        <h1 className="text-5xl font-extrabold tracking-tight mb-8 sm:text-7xl lg:text-8xl">
-          {site.alternateName} <br />
-          {site.jobTitle}
-        </h1>
-        <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mb-12 md:text-2xl">
-          {site.tagline} Professional experience since {site.careerStartYear}.
-        </p>
-        <div className="flex flex-col gap-4 items-center sm:flex-row sm:gap-6">
-          <LinkButton
-            href="#projects"
-            variant="button"
-            label="See my work"
-            icon={ArrowBigDown}
-            iconSize={6}
-            className="font-bold text-md bg-primary text-primary-foreground hover:bg-brand-text hover:scale-105 sm:w-fit"
-            size="xl"
-          />
-
-          <LinkButton
-            href="#contact"
-            variant="outline"
-            label="Start a project"
-            className="font-bold text-md"
-            size="xl"
-          />
+        <div className="cell">
+          <p className="flex items-start gap-2 font-mono text-[0.8125rem] leading-[1.45] text-muted-foreground">
+            <span className="hero-dot mt-[0.34rem]" aria-hidden="true" />
+            {availabilityLine}
+          </p>
+          <p className="mt-4 text-pretty text-lg leading-relaxed sm:text-xl">{site.tagline}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" className={cn(buttonVariants({ variant: 'default', size: 'lg' }), 'h-11 px-4')}>
+              See my work
+            </a>
+            <a href="#contact" className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-4')}>
+              Start a project
+            </a>
+          </div>
+          <p className="mt-8 hidden font-mono text-xs leading-relaxed text-muted-foreground lg:block" translate="no">
+            {site.knowsAbout.join(' · ')}
+          </p>
         </div>
       </div>
-    </Section>
+    </section>
   );
 };
 

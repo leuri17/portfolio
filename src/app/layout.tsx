@@ -19,8 +19,6 @@ const instrumentSerif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-instrument',
-  // No section uses the display face until Step 5, so it downloads on first use instead of preloading.
-  preload: false,
 });
 
 export const metadata: Metadata = {
