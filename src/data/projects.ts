@@ -61,23 +61,17 @@ const projectEntries: ProjectEntry[] = [
     },
   },
   {
-    slug: 'caixabanknow',
-    name: 'CaixaBankNow',
+    slug: 'enterprise-banking',
+    name: 'Enterprise banking web application',
     description:
-      'Enterprise banking web application used across multiple countries. Contributed to frontend features, maintenance, and multi-region support.',
+      'Sopra Steria, consultant for a major Spanish bank. Frontend features and maintenance for an enterprise banking web application used in several countries. Stack: Java, JSP, JavaScript.',
     kind: 'client',
     role: 'Full-Stack Engineer',
     year: 'Jan 2025 – Dec 2026',
     status: 'live',
     tech: ['Java', 'JSP', 'JavaScript'],
     links: {},
-    label: 'Client work, Sopra Steria',
-    caseStudy: {
-      problem: 'TODO(leuri): write once #61 is reviewed.',
-      constraints: 'TODO(leuri): write once #61 is reviewed.',
-      decisions: 'TODO(leuri): write once #61 is reviewed.',
-      outcome: 'TODO(leuri): write once #61 is reviewed.',
-    },
+    label: projectKindLabels.client,
   },
   {
     slug: 'portfolio',
