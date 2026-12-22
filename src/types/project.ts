@@ -33,8 +33,8 @@ export type Project = {
   /** Two or three verified results. Omitted while there is none. */
   highlights?: string[];
   links: ProjectLinks;
-  /** Notes for the case-study pages; `role`, `tech` and `highlights` complete them. */
-  caseStudy: ProjectCaseStudy;
+  /** Notes for the case-study pages; `role`, `tech` and `highlights` complete them. Omitted while a project has no page. */
+  caseStudy?: ProjectCaseStudy;
   /** Replaces the "View project" button on a project without a `clickAction`. */
   label?: string;
   img?: string;
