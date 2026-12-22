@@ -8,7 +8,12 @@ export const experienceList: Experience[] = [
     initDate: 'Apr 2023',
     shortDescription:
       'Develops and maintains enterprise web applications, implements frontend features, integrates with Java/Spring APIs, works in Agile teams and supports production systems.',
-    highlights: ['Participated in ICT projects for CaixaBank (as a service provider).'],
+    highlights: [
+      'Participated in ICT projects for CaixaBank (as a service provider).',
+      'Android developer on the first version of inCV, a React Native app published on the App Store and Google Play; customised shared components so they fit the client and work on both platforms.',
+      'Maintained and debugged a Java and Spring-based internal application, investigating issues and implementing fixes.',
+      'Worked with Spring Framework on a client project, and built REST APIs and SQL through a full-stack training project.',
+    ],
   },
   {
     title: 'Junior Tester',
@@ -17,7 +22,7 @@ export const experienceList: Experience[] = [
     initDate: 'Jan 2023',
     finishDate: 'Apr 2023',
     shortDescription:
-      'Performed manual testing of enterprise applications. Identified and validated bugs in collaboration with development teams.',
+      'Executed manual test cases and reviewed documentation for enterprise web applications; identified, reported and validated bugs in collaboration with development teams.',
   },
   {
     title: 'Full-Stack Developer (Paid Training Program)',
