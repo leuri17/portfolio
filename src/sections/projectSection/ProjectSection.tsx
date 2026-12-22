@@ -33,9 +33,9 @@ const ProjectSection = () => {
       <div className="w-full flex items-end justify-between mb-16">
         <div>
           <h2 className="text-5xl font-black mb-4">Projects</h2>
-          <div className="w-24 h-1.5 rounded-2xl bg-linear-to-r from-primary to-destructive"></div>
+          <div className="w-24 h-px bg-rule-strong"></div>
         </div>
-        <span className="text-slate-500 font-mono text-lg font-bold">{projectList.length} Projects</span>
+        <span className="text-muted-foreground font-mono text-lg font-bold">{projectList.length} Projects</span>
       </div>
 
       <Carousel
@@ -77,7 +77,7 @@ const ProjectSection = () => {
             }
           }}
         >
-          <HugeiconsIcon icon={ArrowLeftIcon} />
+          <HugeiconsIcon icon={ArrowLeftIcon} strokeWidth={2} />
         </Button>
 
         <div className="w-full h-4 flex items-center justify-center gap-1">
@@ -87,7 +87,7 @@ const ProjectSection = () => {
                 <div
                   key={`carouselPageIndicator${index}`}
                   className={cn(
-                    'w-12 bg-destructive h-1.5 transition-all',
+                    'w-12 bg-brand h-1.5 transition-all',
                     current !== index && 'bg-secondary h-0.5 cursor-pointer hover:h-1.5'
                   )}
                   onClick={() => {
@@ -110,7 +110,7 @@ const ProjectSection = () => {
             }
           }}
         >
-          <HugeiconsIcon icon={ArrowRightIcon} />
+          <HugeiconsIcon icon={ArrowRightIcon} strokeWidth={2} />
         </Button>
       </div>
 

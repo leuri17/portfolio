@@ -7,7 +7,16 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-brand-rule: var(--brand-rule);
+  --color-on-brand: var(--on-brand);
+  --color-plate: var(--plate);
+  --color-plate-ink: var(--plate-ink);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-instrument);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -47,69 +56,50 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* One dark theme, so the tokens live on :root. The `dark` class stays on <html> for the `dark:` variants. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.505 0.213 27.518);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.967 0.001 286.375);
-  --secondary-foreground: oklch(0.21 0.006 285.885);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.808 0.114 19.571);
-  --chart-2: oklch(0.637 0.237 25.331);
-  --chart-3: oklch(0.577 0.245 27.325);
-  --chart-4: oklch(0.505 0.213 27.518);
-  --chart-5: oklch(0.444 0.177 26.899);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.577 0.245 27.325);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  /* Brand: the cobalt of the GitHub and LinkedIn banners, and its lighter grade for text. */
+  --brand: oklch(0.62 0.19 260);
+  --brand-text: oklch(0.72 0.15 255);
+  --brand-rule: oklch(0.72 0.15 255 / 55%);
+  /* Dark ink on the brand fill reaches 5.13:1; white on it reaches only 3.73:1. */
+  --on-brand: oklch(0.17 0.03 262);
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.444 0.177 26.899);
-  --primary-foreground: oklch(0.971 0.013 17.38);
-  --secondary: oklch(0.274 0.006 286.033);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  /* Ground, ink and rules, from the Contact sheet mock. */
+  --background: oklch(0.17 0.004 260);
+  --foreground: oklch(0.94 0.012 80);
+  --plate: oklch(0.215 0.005 260);
+  --plate-ink: oklch(0.86 0.012 80);
+  --muted-foreground: oklch(0.72 0.014 80);
+  --rule: oklch(0.94 0.012 80 / 13%);
+  --rule-strong: oklch(0.94 0.012 80 / 28%);
+
+  /* shadcn roles, remapped onto the ground and the brand. */
+  --card: var(--plate);
+  --card-foreground: var(--foreground);
+  --popover: var(--plate);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --secondary: var(--plate);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--plate);
+  --accent: var(--plate);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: var(--rule-strong);
+  --input: var(--rule-strong);
+  --ring: var(--brand-text);
   --chart-1: oklch(0.808 0.114 19.571);
   --chart-2: oklch(0.637 0.237 25.331);
   --chart-3: oklch(0.577 0.245 27.325);
   --chart-4: oklch(0.505 0.213 27.518);
   --chart-5: oklch(0.444 0.177 26.899);
+  --radius: 0;
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.637 0.237 25.331);
-  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
@@ -125,6 +115,29 @@
   }
   html {
     @apply font-sans;
+    color-scheme: dark;
+    scrollbar-color: var(--rule-strong) transparent;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--brand) 35%, transparent);
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {

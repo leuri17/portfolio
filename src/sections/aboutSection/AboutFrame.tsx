@@ -15,7 +15,7 @@ const AboutFrame = () => {
         </p>
         <p className="mb-12">
           Experience in the banking sector taught me the importance of{' '}
-          <span className="text-destructive font-bold">security, performance and reliability</span> when building
+          <span className="text-accent-foreground font-bold">security, performance and reliability</span> when building
           software at scale. I collaborate in Agile teams, working closely with developers, QA engineers and product
           managers to deliver robust software. I focus on writing clean, maintainable code and building systems that are
           reliable, scalable and easy to evolve over time.
@@ -23,13 +23,13 @@ const AboutFrame = () => {
       </div>
       <dl className="mb-12 grid gap-6 sm:grid-cols-2">
         <div>
-          <dt className="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Education</dt>
+          <dt className="mb-2 text-xs font-black text-muted-foreground">Education</dt>
           <dd className="text-lg leading-relaxed text-muted-foreground">
             {`${education.title}, ${education.school}, ${education.period}`}
           </dd>
         </div>
         <div>
-          <dt className="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Languages</dt>
+          <dt className="mb-2 text-xs font-black text-muted-foreground">Languages</dt>
           <dd>
             <ul className="text-lg leading-relaxed text-muted-foreground">
               {languages.map((language) => (

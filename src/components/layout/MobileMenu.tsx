@@ -15,7 +15,7 @@ const MobileMenu = () => {
       <SheetTrigger
         render={<Button variant="ghost" size="icon-lg" className="size-11 md:hidden" aria-label="Open menu" />}
       >
-        <HugeiconsIcon icon={Menu01Icon} />
+        <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} />
       </SheetTrigger>
       <SheetContent>
         <SheetTitle className="sr-only">Menu</SheetTitle>

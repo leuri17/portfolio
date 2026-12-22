@@ -15,10 +15,10 @@ const TechStackCard = ({ techStack, className }: TechStackCardProps) => {
     <Card className={`sm:max-w-100 ${className}`}>
       <CardHeader>
         <CardTitle className="flex flex-col items-center">
-          <div className="mb-6 size-16 flex items-center justify-center rounded-full ring text-destructive bg-destructive/20 ring-destructive/40">
+          <div className="mb-6 size-16 flex items-center justify-center ring text-brand-text bg-brand/20 ring-brand-text/40">
             <HugeiconsIcon icon={techStack.icon} size={36} strokeWidth={2} />
           </div>
-          <h3 className="text-xl font-bold text-white">{techStack.name}</h3>
+          <h3 className="text-xl font-bold text-foreground">{techStack.name}</h3>
         </CardTitle>
         <CardDescription className="text-center mb-2">{techStack.description}</CardDescription>
       </CardHeader>
@@ -27,7 +27,8 @@ const TechStackCard = ({ techStack, className }: TechStackCardProps) => {
           <Badge
             key={item}
             variant="outline"
-            className="px-4 py-4 tracking-wide text-sm font-semibold text-muted-foreground"
+            className="px-4 py-4 text-sm font-semibold text-muted-foreground"
+            translate="no"
           >
             {item}
           </Badge>

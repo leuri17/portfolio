@@ -28,14 +28,14 @@ const ExperienceItem = ({ detailed = false, experience }: ExperienceItemProps) =
           <div className="flex flex-col">
             <span
               className={cn(
-                'text-xs font-black uppercase tracking-widest mb-2',
-                experience.current ? 'text-destructive' : 'text-muted-foreground'
+                'text-xs font-black mb-2',
+                experience.current ? 'text-brand-text' : 'text-muted-foreground'
               )}
             >
               {`${experience.initDate} - ${experience.current ? 'Present' : experience.finishDate}`}
             </span>
             <h3 className="text-2xl font-bold">{experience.title}</h3>
-            <p className="text-ring/80 font-medium">{experience.company}</p>
+            <p className="text-muted-foreground font-medium">{experience.company}</p>
             {experience.highlights ? (
               <ul className="mt-4 space-y-3 text-lg text-muted-foreground leading-relaxed">
                 {experience.highlights.map((highlight) => (
