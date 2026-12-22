@@ -5,6 +5,9 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { Toaster } from 'sonner';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import StatusStrip from '@/components/layout/StatusStrip';
 import { availabilityLine, site } from '@/data/site';
 import { andList } from '@/lib/text';
 import { cn } from '@/lib/utils';
@@ -89,10 +92,21 @@ export default function RootLayout({
     <html lang="en" className={cn('dark font-sans', geist.variable, geistMono.variable, instrumentSerif.variable)}>
       <body className="bg-background text-foreground antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <div className="flex flex-col items-center">
-          <main className="w-full max-w-5xl px-6">{children}</main>
-          <Toaster position="top-center" theme="dark" richColors={true} />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-rule-strong focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
+        >
+          Skip to content
+        </a>
+        <div id="top" className="sheet flex min-h-dvh flex-col">
+          <StatusStrip />
+          <Header />
+          <main id="main" tabIndex={-1} className="band flex-1 focus-visible:outline-none">
+            {children}
+          </main>
+          <Footer />
         </div>
+        <Toaster position="top-center" theme="dark" richColors={true} />
         <Analytics />
         <SpeedInsights />
       </body>

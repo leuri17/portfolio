@@ -1,39 +1,58 @@
-'use client';
-
 import { DownloadIcon, GithubIcon, LinkedinIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
+
 import { site } from '@/data/site';
-import LinkButton from '../ui/LinkButton';
-import ListDot from '../ui/ListDot';
+
+const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 const Footer = () => {
   return (
-    <footer className="flex flex-col gap-8 justify-around items-center border-t py-16 sm:flex-row sm:gap-0">
-      <div className="flex flex-col gap-2 items-center sm:items-baseline">
-        <p className="text-muted-foreground text-sm">
-          &copy; {new Date().getFullYear()} {site.name}
-        </p>
-        <p className="text-muted-foreground text-xs">Built with React &amp; TypeScript</p>
-        <div className="text-muted-foreground text-xs flex flex-wrap justify-center items-center gap-x-4 gap-y-1 sm:justify-start md:gap-x-2">
-          <p className="whitespace-nowrap">Based in {site.location}</p>
-          <ListDot className="hidden md:inline-block" />
-          <p className="whitespace-nowrap">{site.availability.roles}</p>
-          <ListDot className="hidden md:inline-block" />
-          <p className="whitespace-nowrap">{site.availability.freelance}</p>
+    <footer className="border-t border-rule-strong">
+      <div className="band flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} {site.name}
+          </p>
+          <p className="text-xs text-muted-foreground">Built with React &amp; TypeScript</p>
+          <p className="text-xs text-muted-foreground">
+            Based in {site.location} · {site.availability.roles} · {site.availability.freelance}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {site.kvk.name}, KvK {site.kvk.number}
+          </p>
         </div>
-        <p className="text-muted-foreground text-xs">
-          {site.kvk.name}, KvK {site.kvk.number}
-        </p>
-      </div>
-      <div className="flex gap-6">
-        <LinkButton href={site.socials.github} variant="link" label="GitHub" icon={GithubIcon} />
-        <LinkButton href={site.socials.linkedin} variant="link" label="LinkedIn" icon={LinkedinIcon} />
-        <LinkButton
-          href="/cv.pdf"
-          download="Leuri Alonso - Resume.pdf"
-          variant="link"
-          label="Resume"
-          icon={DownloadIcon}
-        />
+
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href={site.socials.github}
+            {...externalLinkProps}
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            GitHub
+            <HugeiconsIcon icon={GithubIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={site.socials.linkedin}
+            {...externalLinkProps}
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            LinkedIn
+            <HugeiconsIcon icon={LinkedinIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href="/cv.pdf"
+            download="Leuri Alonso - Resume.pdf"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Resume
+            <HugeiconsIcon icon={DownloadIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+          </a>
+          <a href="#top" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Back to top
+          </a>
+        </nav>
       </div>
     </footer>
   );

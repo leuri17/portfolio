@@ -21,6 +21,7 @@ export const site: Site = {
   positioning: `${name} is a ${jobTitle.toLowerCase()} in ${location} who builds React/Next.js products and Java/Spring backends, available for hire and for freelance projects.`,
   tagline: 'I build fast, reliable web products, from React front ends to Java/Spring APIs.',
   availability: { roles: 'Open to roles', freelance: 'Taking freelance projects' },
+  now: 'building JobHunter',
   kvk: { name: 'Leuri Alonso', number: '42208428' },
   socials: {
     github: 'https://github.com/leuri17',
