@@ -20,11 +20,11 @@ const HeroSection = () => {
               className="hero-word mt-3 block text-xl text-muted-foreground sm:text-2xl"
               style={{ animationDelay: '80ms' }}
             >
-              {site.jobTitle}
+              {site.jobTitle} since&nbsp;{site.careerStartYear}
             </span>
           </h1>
           <p className="mt-5 font-mono text-[0.8125rem] leading-[1.45] text-muted-foreground">
-            {site.location}, {site.country} · since&nbsp;{site.careerStartYear}
+            {site.location}, {site.country}
           </p>
         </div>
 
