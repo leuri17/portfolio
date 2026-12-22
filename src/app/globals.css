@@ -168,17 +168,18 @@
     position: absolute;
     z-index: -1;
     inset-block: 0;
-    width: 10px;
+    width: 6px;
     pointer-events: none;
-    background-image: repeating-linear-gradient(to bottom, var(--rule-strong) 0 1px, transparent 1px 48px);
+    /* A tick, never a rule: one hairline at the quiet weight, so it cannot pass for the rule of a frame it lands beside. */
+    background-image: repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 48px);
   }
 
   .sheet::before {
-    left: calc(var(--edge) / 2 - 5px);
+    left: calc(var(--edge) / 2 - 3px);
   }
 
   .sheet::after {
-    right: calc(var(--edge) / 2 - 5px);
+    right: calc(var(--edge) / 2 - 3px);
   }
 
   .band {
@@ -189,19 +190,6 @@
   @media (min-width: 768px) {
     .sheet {
       --edge: 3rem;
-    }
-
-    .sheet::before,
-    .sheet::after {
-      width: 12px;
-    }
-
-    .sheet::before {
-      left: calc(var(--edge) / 2 - 6px);
-    }
-
-    .sheet::after {
-      right: calc(var(--edge) / 2 - 6px);
     }
   }
 
