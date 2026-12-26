@@ -8,7 +8,16 @@ import { cn } from '@/lib/utils';
 import type { Project } from '@/types/project';
 
 /** A 16:10 cover, always an image: a real screen, or the generated social card. */
-export const ProjectCover = ({ project, sizes }: { project: Project; sizes: string }) => {
+export const ProjectCover = ({
+  project,
+  sizes,
+  priority = false,
+}: {
+  project: Project;
+  sizes: string;
+  /** Only for a cover that sits in the first viewport. */
+  priority?: boolean;
+}) => {
   const { cover } = project;
 
   return (
@@ -20,6 +29,7 @@ export const ProjectCover = ({ project, sizes }: { project: Project; sizes: stri
         height={cover.height}
         sizes={sizes}
         quality={90}
+        priority={priority}
         className="absolute inset-0 h-full w-full object-cover"
       />
     </div>
@@ -54,8 +64,17 @@ export const ProjectMeta = ({
 );
 
 /** The stack chips, in pairs so wrapping never leaves one chip alone on the last line. */
-export const ProjectChips = ({ tech, className }: { tech: string[]; className?: string }) => {
-  const chips = tech.slice(0, 4);
+export const ProjectChips = ({
+  tech,
+  className,
+  all = false,
+}: {
+  tech: string[];
+  className?: string;
+  /** The whole stack, instead of the four a card shows. */
+  all?: boolean;
+}) => {
+  const chips = all ? tech : tech.slice(0, 4);
   const pairs = Array.from({ length: Math.ceil(chips.length / 2) }, (_, index) =>
     chips.slice(index * 2, index * 2 + 2)
   );

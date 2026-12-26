@@ -20,12 +20,6 @@ export const projectLinkLabels: Record<ProjectLinkKey, string> = {
   playStore: 'Google Play',
 };
 
-/** The one link a card points at, with the label that names its destination. */
-export const primaryLinkFor = (project: Project) => ({
-  href: project.links[project.primaryLink],
-  label: projectLinkLabels[project.primaryLink],
-});
-
 /** The one link a card points at: the project's case-study page. */
 export const caseStudyLinkLabel = 'Read the case study';
 
