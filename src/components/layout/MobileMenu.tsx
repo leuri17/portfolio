@@ -7,10 +7,10 @@ import { useRef, type KeyboardEvent } from 'react';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import { navLinks, socialLinks } from './Navbar';
+import { navLinks, prefixed, socialLinks } from './Navbar';
 
 /** A native disclosure, so the phone menu opens without JavaScript. */
-const MobileMenu = () => {
+const MobileMenu = ({ hrefPrefix = '' }: { hrefPrefix?: string }) => {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
 
@@ -43,7 +43,7 @@ const MobileMenu = () => {
             return (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={prefixed(link.href, hrefPrefix)}
                   download={link.download}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}

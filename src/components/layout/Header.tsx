@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 import { buttonVariants } from '@/components/ui/button';
@@ -9,13 +10,17 @@ import { cn } from '@/lib/utils';
 
 import BrandMark from './BrandMark';
 import MobileMenu from './MobileMenu';
-import Navbar, { navLinks } from './Navbar';
+import Navbar, { navLinks, prefixed } from './Navbar';
 
 const sectionIds = navLinks.filter((link) => link.href.startsWith('#')).map((link) => link.href.slice(1));
 
 const Header = () => {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string>();
+
+  /** Empty on the home page, where the anchors resolve in place. */
+  const hrefPrefix = pathname === '/' ? '' : '/';
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 80);
@@ -55,17 +60,17 @@ const Header = () => {
           <span className="whitespace-nowrap max-md:sr-only">{site.alternateName}</span>
         </Link>
 
-        <Navbar activeHref={activeHref} />
+        <Navbar activeHref={activeHref} hrefPrefix={hrefPrefix} />
 
         <div className="flex items-center gap-3">
           <a
-            href="#contact"
+            href={prefixed('#contact', hrefPrefix)}
             className={cn(buttonVariants({ variant: 'default', size: 'lg' }), 'h-11 px-4 max-sm:px-3')}
           >
             Start a project
           </a>
 
-          <MobileMenu />
+          <MobileMenu hrefPrefix={hrefPrefix} />
         </div>
       </div>
     </header>
