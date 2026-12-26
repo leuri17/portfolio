@@ -20,10 +20,22 @@ export type ProjectCaseStudy = {
   outcome: string;
 };
 
-/** A 16:10 cover: a screenshot, or the placeholder tile that stands in until the social card of step 6b exists. */
+/** A 16:10 cover: a real screen, or the social card generated from the project data. */
 export type ProjectCover =
   | { type: 'image'; src: string; alt: string; width: number; height: number }
-  | { type: 'card'; monogram: string; tone: 'brand' | 'neutral' };
+  | {
+      type: 'card';
+      /** Two letters, drawn in the tile. */
+      monogram: string;
+      /** One or two lines; the breaks are the card's line breaks. */
+      lede: string[];
+      /** Written by `pnpm covers`. */
+      src: string;
+      /** Empty, because the card repeats the name, lede and stack that sit beside it. */
+      alt: string;
+      width: number;
+      height: number;
+    };
 
 type ProjectFields = {
   /** URL segment for the `/work/[slug]` pages of phase 3. */

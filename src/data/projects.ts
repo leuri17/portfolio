@@ -40,7 +40,15 @@ export const projectList: Project[] = [
     tech: ['Tauri 2', 'React', 'TypeScript', 'Fastify'],
     links: { repo: 'https://github.com/leuri17/jobhunter' },
     primaryLink: 'repo',
-    cover: { type: 'card', monogram: 'JH', tone: 'brand' },
+    cover: {
+      type: 'card',
+      monogram: 'JH',
+      lede: ['Local-first desktop app that ranks', 'job listings against your profile.'],
+      src: '/projects/jobhunter-cover.webp',
+      alt: '',
+      width: 1600,
+      height: 1000,
+    },
     caseStudy: {
       problem:
         'LinkedIn returns far more listings than one person can read, and judging each one against a CV by hand is slow. JobHunter collects the public search results for the queries you choose, keeps them in a local database and ranks the survivors against your profile.',
@@ -69,10 +77,10 @@ export const projectList: Project[] = [
     primaryLink: 'appStore',
     cover: {
       type: 'image',
-      src: '/projects/incv.png',
-      alt: 'inCV mobile app: the introduction screen, the list of CV sections to fill in, the preview of the finished CV and the personal details form, shown in Spanish.',
-      width: 1875,
-      height: 951,
+      src: '/projects/incv-cover.webp',
+      alt: 'The inCV app on a phone: the screen that previews a finished CV, with the personal details and work experience sections, in Spanish.',
+      width: 1600,
+      height: 1000,
     },
     caseStudy: {
       problem:
@@ -97,7 +105,13 @@ export const projectList: Project[] = [
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
     links: { live: 'https://leurialonso.dev', repo: 'https://github.com/leuri17/portfolio' },
     primaryLink: 'repo',
-    cover: { type: 'card', monogram: 'LA', tone: 'brand' },
+    cover: {
+      type: 'image',
+      src: '/projects/portfolio-cover.webp',
+      alt: 'The top of leurialonso.dev: the status line, the header and the hero frame with the name and the role.',
+      width: 1600,
+      height: 1000,
+    },
     caseStudy: {
       problem:
         'The site read as a job-hunting page: one own project, a carousel that hid two of three projects and almost no SEO metadata. The revamp repositions it as the portfolio of a full-stack engineer who can be hired or contracted.',
