@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "covers": "node scripts/covers.mts",
     "commitlint": "commitlint --edit",
     "prepare": "husky"
   },

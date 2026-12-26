@@ -44,6 +44,12 @@ You can view the deployed portfolio here:
 
 ---
 
+## Project covers
+
+`pnpm covers` rebuilds the generated project covers: the social card a project gets when its screens cannot be shown, drawn from `src/data/projects.ts` and the colour tokens in `src/app/globals.css`. It needs `rsvg-convert`, `magick` and network access, because the three fonts are fetched from Google Fonts.
+
+---
+
 ## Code Quality
 
 This project includes several tools to ensure consistent and maintainable code.

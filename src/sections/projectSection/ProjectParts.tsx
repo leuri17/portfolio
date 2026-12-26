@@ -7,28 +7,21 @@ import { projectKindLabels, projectStatusLabels } from '@/data/projects';
 import { cn } from '@/lib/utils';
 import type { Project } from '@/types/project';
 
-/** A 16:10 cover: the screenshot when there is one, the placeholder tile otherwise. */
+/** A 16:10 cover, always an image: a real screen, or the generated social card. */
 export const ProjectCover = ({ project, sizes }: { project: Project; sizes: string }) => {
   const { cover } = project;
 
   return (
-    <div
-      className="cover"
-      data-tone={cover.type === 'card' ? cover.tone : undefined}
-      aria-hidden={cover.type === 'card' || undefined}
-    >
-      {cover.type === 'image' ? (
-        <Image
-          src={cover.src}
-          alt={cover.alt}
-          width={cover.width}
-          height={cover.height}
-          sizes={sizes}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        <span className="cover-tile">{cover.monogram}</span>
-      )}
+    <div className="cover">
+      <Image
+        src={cover.src}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
+        sizes={sizes}
+        quality={90}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
   );
 };
