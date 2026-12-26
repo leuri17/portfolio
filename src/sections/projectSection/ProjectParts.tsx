@@ -19,6 +19,7 @@ export const ProjectCover = ({ project, sizes }: { project: Project; sizes: stri
         width={cover.width}
         height={cover.height}
         sizes={sizes}
+        quality={90}
         className="absolute inset-0 h-full w-full object-cover"
       />
     </div>

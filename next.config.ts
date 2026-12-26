@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
   agentRules: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // The covers ask for 90: at the default 75 the serif hairlines and the cobalt stack line
+    // break up, and 90 costs about 3 KB on the largest cover.
+    qualities: [75, 90],
   },
   experimental: {
     agentUpgrade: false,
