@@ -36,6 +36,9 @@ const nextConfig: NextConfig = {
   },
   // Keeps AGENTS.md hand-written and stops agent-run builds from halting on upgrade prompts.
   agentRules: false,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
   experimental: {
     agentUpgrade: false,
   },
