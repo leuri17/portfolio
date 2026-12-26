@@ -19,7 +19,10 @@ export const socialLinks: NavLink[] = [
   { label: 'LinkedIn', href: site.socials.linkedin },
 ];
 
-const Navbar = ({ activeHref }: { activeHref?: string }) => {
+/** An in-page anchor only resolves on the home page, so every other route prefixes it with the root path. */
+export const prefixed = (href: string, prefix: string) => (href.startsWith('#') ? `${prefix}${href}` : href);
+
+const Navbar = ({ activeHref, hrefPrefix = '' }: { activeHref?: string; hrefPrefix?: string }) => {
   return (
     <nav aria-label="Primary" className="hidden items-center gap-7 text-sm md:flex">
       {navLinks.map((link) => {
@@ -28,7 +31,7 @@ const Navbar = ({ activeHref }: { activeHref?: string }) => {
         return (
           <a
             key={link.href}
-            href={link.href}
+            href={prefixed(link.href, hrefPrefix)}
             download={link.download}
             aria-current={active ? 'location' : undefined}
             className={cn(

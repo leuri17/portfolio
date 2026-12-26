@@ -12,12 +12,21 @@ export type ProjectLinks = {
 
 export type ProjectLinkKey = keyof ProjectLinks;
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type ProjectCaseStudy = {
   problem: string;
   constraints: string;
   decisions: string;
   /** Prose for the case-study page; the measured results live in `highlights`. */
   outcome: string;
+  /** Screens the page shows under the cover. Omitted while a project has none to show. */
+  screenshots?: ProjectScreenshot[];
 };
 
 /** A 16:10 cover: a real screen, or the social card generated from the project data. */
@@ -52,12 +61,14 @@ type ProjectFields = {
   tech: string[];
   /** Two or three verified results. Omitted while there is none. */
   highlights?: string[];
+  /** schema.org `operatingSystem` for the case-study JSON-LD, where the data states it. */
+  operatingSystem?: string;
   /** Notes for the case-study pages; `role`, `tech` and `highlights` complete them. Omitted while a project has no page. */
   caseStudy?: ProjectCaseStudy;
   cover: ProjectCover;
 };
 
-/** A card is one link, so `primaryLink` names a key that `links` has to hold. */
+/** `primaryLink` names a key that `links` has to hold: the external link a case-study page leads with. */
 export type Project = ProjectFields &
   (
     | { links: ProjectLinks & { live: string }; primaryLink: 'live' }
@@ -65,3 +76,6 @@ export type Project = ProjectFields &
     | { links: ProjectLinks & { appStore: string }; primaryLink: 'appStore' }
     | { links: ProjectLinks & { playStore: string }; primaryLink: 'playStore' }
   );
+
+/** A project that has a case-study page. */
+export type CaseStudyProject = Project & { caseStudy: ProjectCaseStudy };

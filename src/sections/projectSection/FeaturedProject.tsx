@@ -1,12 +1,12 @@
-import { primaryLinkFor } from '@/data/projects';
+import Link from 'next/link';
+
+import { caseStudyLinkLabel } from '@/data/projects';
 import type { Project } from '@/types/project';
 
 import { ProjectChips, ProjectCover, ProjectMeta } from './ProjectParts';
 
 /** The featured project: one full-width frame, cover on the left, text on the right, the cobalt rule on top. */
 const FeaturedProject = ({ project }: { project: Project }) => {
-  const { href, label } = primaryLinkFor(project);
-
   return (
     <div className="frame border-t-brand-text">
       <article className="group relative grid lg:grid-cols-[minmax(0,7fr)_var(--cell-gap)_minmax(0,5fr)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-2px] has-[:focus-visible]:outline-brand-text">
@@ -23,15 +23,13 @@ const FeaturedProject = ({ project }: { project: Project }) => {
         <div className="border-t border-rule-strong py-4 lg:flex lg:flex-col lg:justify-center lg:border-t-0 lg:py-8">
           <ProjectMeta project={project} stacked className="text-foreground" />
           <h3 className="display mt-3 text-[2.5rem] sm:text-[3rem]">
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={`/work/${project.slug}`}
               className="focus-visible:outline-none after:absolute after:inset-0 group-hover:text-brand-text"
             >
               <span translate="no">{project.name}</span>
-              <span className="sr-only"> ({label}, opens in a new tab)</span>
-            </a>
+              <span className="sr-only"> ({caseStudyLinkLabel})</span>
+            </Link>
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{project.description}</p>
           <ProjectChips tech={project.tech} className="mt-4" />
@@ -39,7 +37,7 @@ const FeaturedProject = ({ project }: { project: Project }) => {
             aria-hidden="true"
             className="mt-6 text-brand-text underline decoration-brand-rule underline-offset-[0.16em]"
           >
-            {label}
+            {caseStudyLinkLabel}
           </p>
         </div>
       </article>

@@ -1,9 +1,15 @@
 import type { MetadataRoute } from 'next';
 
+import { caseStudyList } from '@/data/projects';
 import { site } from '@/data/site';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${site.url}/`, lastModified: new Date() }];
+  const lastModified = new Date();
+
+  return [
+    { url: `${site.url}/`, lastModified },
+    ...caseStudyList.map((project) => ({ url: `${site.url}/work/${project.slug}`, lastModified })),
+  ];
 }
