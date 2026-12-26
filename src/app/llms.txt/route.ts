@@ -1,5 +1,6 @@
 import { experienceList } from '@/data/experience';
 import { faqList } from '@/data/faq';
+import { caseStudyList } from '@/data/projects';
 import { audience, maintenance, processSteps, serviceList, workingLanguages } from '@/data/services';
 import { availabilityLine, site } from '@/data/site';
 import { andList } from '@/lib/text';
@@ -21,6 +22,14 @@ export function GET() {
       site.languages.map((code) => displayName('language', code))
     )}.`,
     current && `${current.title} at ${current.company} since ${current.initDate}. ${current.shortDescription}`,
+    '## Work',
+    linkList(
+      caseStudyList.map((project): [string, string, string] => [
+        project.name,
+        `${site.url}/work/${project.slug}`,
+        project.description,
+      ])
+    ),
     '## Services',
     `Who it is for: ${audience}`,
     `Working languages: ${workingLanguages}`,

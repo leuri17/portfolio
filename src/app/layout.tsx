@@ -9,6 +9,7 @@ import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import StatusStrip from '@/components/layout/StatusStrip';
 import { availabilityLine, site } from '@/data/site';
+import { personId } from '@/lib/structured-data';
 import { andList } from '@/lib/text';
 import { cn } from '@/lib/utils';
 
@@ -46,8 +47,6 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: '#0E0F11',
 };
-
-const personId = `${site.url}/#person`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
