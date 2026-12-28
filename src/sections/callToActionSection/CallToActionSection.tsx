@@ -42,7 +42,7 @@ const CallToActionSection = () => {
                   href={booking.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand-text underline underline-offset-4 hover:decoration-2"
+                  className="inline-flex min-h-6 items-center text-brand-text underline underline-offset-4 hover:decoration-2"
                 >
                   {booking.label}
                   <span className="sr-only"> (opens in a new tab)</span>

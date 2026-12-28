@@ -13,7 +13,7 @@ const fieldOrder: ContactField[] = ['name', 'email', 'projectType', 'message'];
 const fieldClass = 'mt-2 h-11';
 const errorClass = 'mt-1.5 text-sm text-destructive';
 const selectClass =
-  'mt-2 h-11 w-full border border-input bg-input/30 px-3 text-base text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40';
+  'mt-2 h-11 w-full border border-input bg-input/30 px-3 text-base text-foreground transition-colors focus-visible:border-ring aria-invalid:border-destructive md:text-sm';
 
 type Status = 'idle' | 'pending' | 'success' | 'error';
 

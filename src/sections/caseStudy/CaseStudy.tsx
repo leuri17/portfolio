@@ -37,7 +37,7 @@ const CaseStudy = ({ project }: { project: CaseStudyProject }) => {
             href="/#projects"
             className={cn(
               labelClass,
-              'text-brand-text underline decoration-brand-rule underline-offset-[0.16em] hover:decoration-brand-text'
+              'inline-flex min-h-6 items-center text-brand-text underline decoration-brand-rule underline-offset-[0.16em] hover:decoration-brand-text'
             )}
           >
             All work

@@ -26,7 +26,7 @@ const Footer = () => {
           <a
             href={site.socials.github}
             {...externalLinkProps}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             GitHub
             <GithubIcon className="size-4" />
@@ -35,7 +35,7 @@ const Footer = () => {
           <a
             href={site.socials.linkedin}
             {...externalLinkProps}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             LinkedIn
             <LinkedinIcon className="size-4" />
@@ -44,12 +44,15 @@ const Footer = () => {
           <a
             href="/cv.pdf"
             download="Leuri Alonso - Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Resume
             <Icon icon={Download} className="size-4" />
           </a>
-          <a href="#top" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#top"
+            className="inline-flex min-h-6 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
             Back to top
           </a>
         </nav>

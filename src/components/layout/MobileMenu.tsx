@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { navLinks, prefixed, socialLinks } from './Navbar';
 
 /** A native disclosure, so the phone menu opens without JavaScript. */
-const MobileMenu = ({ hrefPrefix = '' }: { hrefPrefix?: string }) => {
+const MobileMenu = ({ hrefPrefix = '', activeHref }: { hrefPrefix?: string; activeHref?: string }) => {
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
 
@@ -47,6 +47,7 @@ const MobileMenu = ({ hrefPrefix = '' }: { hrefPrefix?: string }) => {
                   download={link.download}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
+                  aria-current={activeHref === link.href ? 'location' : undefined}
                   onClick={close}
                   className="flex min-h-11 items-center px-3 text-sm text-muted-foreground hover:bg-plate hover:text-foreground"
                 >
