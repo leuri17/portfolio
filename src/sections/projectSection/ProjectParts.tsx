@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ViewTransition } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 
@@ -12,15 +13,18 @@ export const ProjectCover = ({
   project,
   sizes,
   priority = false,
+  shared = false,
 }: {
   project: Project;
   sizes: string;
   /** Only for a cover that sits in the first viewport. */
   priority?: boolean;
+  /** Name the cover, so the browser morphs it into the cover of the case-study page. */
+  shared?: boolean;
 }) => {
   const { cover } = project;
 
-  return (
+  const image = (
     <div className="cover">
       <Image
         src={cover.src}
@@ -30,9 +34,18 @@ export const ProjectCover = ({
         sizes={sizes}
         quality={90}
         priority={priority}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
     </div>
+  );
+
+  /* The same name on the card and on the case study: the browser morphs one into the other. */
+  return shared ? (
+    <ViewTransition name={`cover-${project.slug}`} default="none" share="morph">
+      {image}
+    </ViewTransition>
+  ) : (
+    image
   );
 };
 

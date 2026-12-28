@@ -8,6 +8,7 @@ import { Toaster } from 'sonner';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import StatusStrip from '@/components/layout/StatusStrip';
+import MotionProvider from '@/components/motion/MotionProvider';
 import { availabilityLine, site } from '@/data/site';
 import { personId } from '@/lib/structured-data';
 import { andList } from '@/lib/text';
@@ -90,21 +91,23 @@ export default function RootLayout({
     <html lang="en" className={cn('dark font-sans', geist.variable, geistMono.variable, instrumentSerif.variable)}>
       <body className="bg-background text-foreground antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-rule-strong focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
-        >
-          Skip to content
-        </a>
-        <div id="top" className="sheet flex min-h-dvh flex-col">
-          <StatusStrip />
-          <Header />
-          <main id="main" tabIndex={-1} className="band flex-1 focus-visible:outline-none">
-            {children}
-          </main>
-          <Footer />
-        </div>
-        <Toaster position="top-center" theme="dark" richColors={true} />
+        <MotionProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-rule-strong focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
+          >
+            Skip to content
+          </a>
+          <div id="top" className="sheet flex min-h-dvh flex-col">
+            <StatusStrip />
+            <Header />
+            <main id="main" tabIndex={-1} className="band flex-1 focus-visible:outline-none">
+              {children}
+            </main>
+            <Footer />
+          </div>
+          <Toaster position="top-center" theme="dark" richColors={true} />
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
       </body>
