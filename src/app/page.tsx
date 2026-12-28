@@ -1,3 +1,4 @@
+import Reveal from '@/components/motion/Reveal';
 import { faqList } from '@/data/faq';
 import { serviceList, servicesHeadline } from '@/data/services';
 import { site } from '@/data/site';
@@ -54,13 +55,27 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HeroSection />
-      <ProjectSection />
-      <ServicesSection />
-      <AboutSection />
-      <ExperienceSection />
-      <TechStackSection />
-      <FaqSection />
-      <CallToActionSection />
+      <Reveal>
+        <ProjectSection />
+      </Reveal>
+      <Reveal>
+        <ServicesSection />
+      </Reveal>
+      <Reveal>
+        <AboutSection />
+      </Reveal>
+      <Reveal>
+        <ExperienceSection />
+      </Reveal>
+      <Reveal>
+        <TechStackSection />
+      </Reveal>
+      <Reveal>
+        <FaqSection />
+      </Reveal>
+      <Reveal>
+        <CallToActionSection />
+      </Reveal>
     </>
   );
 }

@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'motion/react';
+
 import { site } from '@/data/site';
 import { cn } from '@/lib/utils';
 
@@ -36,11 +40,20 @@ const Navbar = ({ activeHref, hrefPrefix = '' }: { activeHref?: string; hrefPref
             download={link.download}
             aria-current={active ? 'location' : undefined}
             className={cn(
-              'whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground',
-              active && 'text-foreground underline decoration-brand-text decoration-2 underline-offset-8'
+              'relative whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground',
+              active && 'text-foreground'
             )}
           >
             {link.label}
+            {active ? (
+              /* One bar for the whole nav: it travels from the previous link to this one. */
+              <motion.span
+                aria-hidden="true"
+                layoutId="nav-active"
+                className="absolute inset-x-0 -bottom-[5px] h-0.5 bg-brand-text"
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              />
+            ) : null}
           </a>
         );
       })}

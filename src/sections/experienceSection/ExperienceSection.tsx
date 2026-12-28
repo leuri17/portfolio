@@ -2,6 +2,8 @@ import { experienceList } from '@/data/experience';
 import { cn } from '@/lib/utils';
 import type { Experience } from '@/types/experience';
 
+import ExperienceTimeline from './ExperienceTimeline';
+
 const labelClass = 'font-mono text-[0.8125rem] leading-[1.45]';
 
 const period = (experience: Experience) =>
@@ -29,37 +31,33 @@ const ExperienceSection = () => {
           </div>
 
           <div className="cell">
-            <ol>
-              {experienceList.map((experience, index) => (
-                <li key={experience.title} className="relative pb-10 pl-6 last:pb-0">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute left-0 top-1.5 size-2 rounded-full',
-                      experience.current ? 'bg-brand-text' : 'border border-rule-strong bg-background'
-                    )}
-                  />
-                  {index < experienceList.length - 1 && (
+            <ExperienceTimeline>
+              <ol>
+                {experienceList.map((experience) => (
+                  <li key={experience.title} className="relative pb-10 pl-6 last:pb-0">
                     <span
                       aria-hidden="true"
-                      className="absolute left-1 top-[0.875rem] -bottom-2.5 w-px bg-rule-strong"
+                      className={cn(
+                        'absolute left-0 top-1.5 size-2 rounded-full',
+                        experience.current ? 'bg-brand-text' : 'border border-rule-strong bg-background'
+                      )}
                     />
-                  )}
-                  <p className={cn(labelClass, 'text-muted-foreground')}>{period(experience)}</p>
-                  <h3 className="display mt-1 text-[1.5rem] sm:text-[1.75rem]">{experience.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{experience.company}</p>
-                  {experience.highlights ? (
-                    <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground">
-                      {experience.highlights.map((highlight) => (
-                        <li key={highlight}>{highlight}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-4 leading-relaxed text-muted-foreground">{experience.shortDescription}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
+                    <p className={cn(labelClass, 'text-muted-foreground')}>{period(experience)}</p>
+                    <h3 className="display mt-1 text-[1.5rem] sm:text-[1.75rem]">{experience.title}</h3>
+                    <p className="mt-1 text-muted-foreground">{experience.company}</p>
+                    {experience.highlights ? (
+                      <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground">
+                        {experience.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-4 leading-relaxed text-muted-foreground">{experience.shortDescription}</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </ExperienceTimeline>
           </div>
         </div>
       </div>
