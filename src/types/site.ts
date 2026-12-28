@@ -20,4 +20,5 @@ export type Site = {
     github: string;
     linkedin: string;
   };
+  portrait: { src: string; alt: string };
 };

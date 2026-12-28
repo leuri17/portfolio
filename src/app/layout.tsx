@@ -57,6 +57,7 @@ const jsonLd = {
       name: site.name,
       alternateName: site.alternateName,
       description: site.bio,
+      image: `${site.url}${site.portrait.src}`,
       jobTitle: site.jobTitle,
       worksFor: { '@type': 'Organization', name: site.employer },
       address: {

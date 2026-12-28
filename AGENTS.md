@@ -10,17 +10,17 @@ Personal portfolio of Leuri Alonso, live at [leurialonso.dev](https://leurialons
 
 There is no `codemap.md` yet. The layout is small enough to describe here:
 
-| Path                 | What lives there                                                                                                                 |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`           | `layout.tsx` (root layout, metadata, fonts, Analytics), `page.tsx` (composes sections), `globals.css` (Tailwind + theme tokens). |
-| `src/sections/`      | One folder per page section (`heroSection/`, `aboutSection/`, `projectSection/`, `techStackSection/`, `callToActionSection/`).   |
-| `src/components/ui/` | shadcn/ui primitives (lowercase files) plus a few hand-written shared pieces (`LinkButton`, `PingDot`, `Section`).               |
-| `src/components/`    | Other shared components (`layout/` for Header/Navbar/Footer, `experience/`).                                                     |
-| `src/data/`          | Content as typed arrays: `projects.ts`, `experience.ts`, `techStack.ts`.                                                         |
-| `src/types/`         | Types for the data files.                                                                                                        |
-| `src/lib/utils.ts`   | `cn()` helper.                                                                                                                   |
-| `public/`            | Images (project screenshots, preview).                                                                                           |
-| `docs/`              | Planning docs.                                                                                                                   |
+| Path                 | What lives there                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`           | `layout.tsx` (root layout, metadata, fonts, Analytics), `page.tsx` (composes sections), `globals.css` (Tailwind + theme tokens).                     |
+| `src/sections/`      | One folder per page section (`heroSection/`, `aboutSection/`, `experienceSection/`, `projectSection/`, `techStackSection/`, `callToActionSection/`). |
+| `src/components/ui/` | shadcn/ui primitives (lowercase files).                                                                                                              |
+| `src/components/`    | Other shared components (`layout/` for Header/Navbar/Footer).                                                                                        |
+| `src/data/`          | Content as typed arrays: `projects.ts`, `experience.ts`, `techStack.ts`.                                                                             |
+| `src/types/`         | Types for the data files.                                                                                                                            |
+| `src/lib/utils.ts`   | `cn()` helper.                                                                                                                                       |
+| `public/`            | Images (project screenshots, preview).                                                                                                               |
+| `docs/`              | Planning docs.                                                                                                                                       |
 
 Conventions: components are PascalCase files with named exports, section folders are camelCase, imports use the `@/` alias, and content changes go in `src/data/` rather than hardcoded in JSX.
 
