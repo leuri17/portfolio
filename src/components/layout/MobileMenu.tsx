@@ -49,7 +49,7 @@ const MobileMenu = ({ hrefPrefix = '', activeHref }: { hrefPrefix?: string; acti
                   rel={external ? 'noopener noreferrer' : undefined}
                   aria-current={activeHref === link.href ? 'location' : undefined}
                   onClick={close}
-                  className="flex min-h-11 items-center px-3 text-sm text-muted-foreground hover:bg-plate hover:text-foreground"
+                  className="flex min-h-11 items-center px-3 text-sm text-muted-foreground hover:bg-plate hover:text-foreground aria-[current=location]:text-foreground aria-[current=location]:underline aria-[current=location]:decoration-brand-text aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-4"
                 >
                   {link.label}
                   {external && <span className="sr-only"> (opens in a new tab)</span>}
