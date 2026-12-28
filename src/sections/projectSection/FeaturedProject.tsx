@@ -16,6 +16,7 @@ const FeaturedProject = ({ project }: { project: Project }) => {
           <ProjectCover
             project={project}
             shared
+            priority
             sizes="(min-width: 1280px) 671px, (min-width: 1024px) calc((100vw - 130px) * 7 / 12), (min-width: 768px) calc(100vw - 126px), calc(100vw - 74px)"
           />
         </div>
