@@ -1,6 +1,6 @@
-import { MailIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Mail } from 'lucide-react';
 
+import { Icon } from '@/components/Icon';
 import { buttonVariants } from '@/components/ui/button';
 import { contactCopy } from '@/data/contact';
 import { booking } from '@/data/services';
@@ -31,7 +31,7 @@ const CallToActionSection = () => {
                 href={`mailto:${site.email}`}
                 className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 px-4')}
               >
-                <HugeiconsIcon icon={MailIcon} className="size-5" strokeWidth={2} aria-hidden="true" />
+                <Icon icon={Mail} className="size-5" />
                 {contactCopy.emailAction}
               </a>
               <CopyEmailButton />

@@ -1,7 +1,7 @@
-import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
+import { Icon } from '@/components/Icon';
 import { caseStudyLinkLabel } from '@/data/projects';
 import type { Project } from '@/types/project';
 
@@ -37,9 +37,8 @@ const ProjectCard = ({ project, shared = false }: { project: Project; shared?: b
         <span className="underline decoration-rule-strong underline-offset-[0.16em] group-hover:decoration-brand-rule">
           {caseStudyLinkLabel}
         </span>
-        <HugeiconsIcon
-          icon={ArrowRight02Icon}
-          strokeWidth={2}
+        <Icon
+          icon={ArrowRight}
           className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
         />
       </p>

@@ -1,9 +1,9 @@
 'use client';
 
-import { Menu01Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Menu } from 'lucide-react';
 import { useRef, type KeyboardEvent } from 'react';
 
+import { Icon } from '@/components/Icon';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -32,7 +32,7 @@ const MobileMenu = ({ hrefPrefix = '' }: { hrefPrefix?: string }) => {
           'size-11 list-none [&::-webkit-details-marker]:hidden'
         )}
       >
-        <HugeiconsIcon icon={Menu01Icon} strokeWidth={2} className="size-5" aria-hidden="true" />
+        <Icon icon={Menu} className="size-5" />
       </summary>
 
       <nav aria-label="Mobile">

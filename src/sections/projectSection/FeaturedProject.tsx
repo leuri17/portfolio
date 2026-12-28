@@ -1,7 +1,7 @@
-import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
+import { Icon } from '@/components/Icon';
 import { caseStudyLinkLabel } from '@/data/projects';
 import type { Project } from '@/types/project';
 
@@ -38,9 +38,8 @@ const FeaturedProject = ({ project }: { project: Project }) => {
           <ProjectChips tech={project.tech} className="mt-4" />
           <p aria-hidden="true" className="mt-6 flex items-center gap-1.5 text-brand-text">
             <span className="underline decoration-brand-rule underline-offset-[0.16em]">{caseStudyLinkLabel}</span>
-            <HugeiconsIcon
-              icon={ArrowRight02Icon}
-              strokeWidth={2}
+            <Icon
+              icon={ArrowRight}
               className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
             />
           </p>
