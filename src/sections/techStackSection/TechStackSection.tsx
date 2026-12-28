@@ -1,31 +1,42 @@
-import Section from '@/components/ui/Section';
-
-import { techStackList } from '@/data/techStack';
+import { techStackHeadline, techStackList } from '@/data/techStack';
 import { cn } from '@/lib/utils';
-import TechStackCard from './TechStackCard';
 
+const labelClass = 'font-mono text-[0.8125rem] leading-[1.45]';
+
+/** What I build with, in three groups, each one a row of name, stack and what it is for. */
 const TechStackSection = () => {
   return (
-    <Section separator>
-      <div className="text-center mb-16">
-        <h2 className="text-5xl font-black mb-4">Tech Stack</h2>
-        <p className="text-muted-foreground">Technologies I use to build reliable, scalable web applications.</p>
-      </div>
-      <div className="grid col gap-8 justify-center sm:grid-cols-2 lg:grid-cols-3">
-        {techStackList.map((tech, index) => {
-          const isLast = index === techStackList.length - 1;
-          const isOdd = techStackList.length % 2 !== 0;
+    <section id="stack" aria-labelledby="stack-title">
+      <div className="frame">
+        <div className="grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-x-(--cell-gap)">
+          <div className="cell">
+            <h2 id="stack-title" className={cn(labelClass, 'text-foreground')}>
+              Stack
+            </h2>
+            <p className="display mt-3 text-[2rem] leading-[1.08] sm:text-[2.25rem] lg:text-[2.5rem]">
+              {techStackHeadline}
+            </p>
+          </div>
 
-          return (
-            <TechStackCard
-              techStack={tech}
-              key={tech.name}
-              className={cn(isLast && isOdd && 'sm:col-span-2 sm:justify-self-center lg:col-span-1')}
-            />
-          );
-        })}
+          <div className="cell">
+            <ul>
+              {techStackList.map((group) => (
+                <li
+                  key={group.name}
+                  className="border-t border-rule-strong py-4 first:border-t-0 first:pt-0 last:pb-0 lg:py-5"
+                >
+                  <h3 className="display text-[1.5rem] sm:text-[1.75rem]">{group.name}</h3>
+                  <p className={cn(labelClass, 'mt-1 text-muted-foreground')} translate="no">
+                    {group.items.join(' · ')}
+                  </p>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{group.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 };
 
