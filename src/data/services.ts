@@ -96,6 +96,8 @@ export const processSteps: ProcessStep[] = [
   },
 ];
 
+export const servicesHeadline = 'I build websites, small automations and web applications.';
+
 export const audience =
   'Small businesses in and around Rotterdam, and founders and teams anywhere in the EU. Agencies are welcome when they need an extra pair of hands.';
 

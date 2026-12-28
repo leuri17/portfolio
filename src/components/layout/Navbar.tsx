@@ -9,6 +9,7 @@ type NavLink = {
 
 export const navLinks: NavLink[] = [
   { label: 'Work', href: '#projects' },
+  { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
   { label: 'CV', href: '/cv.pdf', download: 'Leuri Alonso - Resume.pdf' },
