@@ -70,7 +70,7 @@ const Header = () => {
             Start a project
           </a>
 
-          <MobileMenu hrefPrefix={hrefPrefix} />
+          <MobileMenu hrefPrefix={hrefPrefix} activeHref={activeHref} />
         </div>
       </div>
     </header>

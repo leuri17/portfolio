@@ -147,7 +147,7 @@ export const projectList: Project[] = [
       problem:
         'The site read as a job-hunting page: one own project, a carousel that hid two of three projects and almost no SEO metadata. The revamp repositions it as the portfolio of a full-stack engineer who can be hired or contracted.',
       constraints:
-        'Pages are statically prerendered and Vercel optimises the images. The site has no API routes or Server Actions yet, and no form. Content lives in typed data files so the page, the metadata, the structured data and llms.txt cannot disagree.',
+        'Pages are statically prerendered and Vercel optimises the images. The contact form posts to a Route Handler that validates the fields and forwards them to Formspree. Content lives in typed data files so the page, the metadata, the structured data and llms.txt cannot disagree.',
       decisions:
         'One identity in src/data/site.ts feeds the title, the meta description, the JSON-LD and llms.txt: the job title, the availability line and the start year come from there, so "since 2022" cannot go stale. Content changes go in src/data/, not in JSX.',
       outcome: 'The site is live at leurialonso.dev and the repository is public.',

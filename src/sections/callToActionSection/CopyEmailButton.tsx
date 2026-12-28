@@ -1,9 +1,9 @@
 'use client';
 
-import { Copy01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import { Icon } from '@/components/Icon';
 import { Button } from '@/components/ui/button';
 import { cn, copyEmail } from '@/lib/utils';
 
@@ -28,18 +28,8 @@ const CopyEmailButton = () => {
   return (
     <Button variant="outline" size="icon" className="size-11" aria-label="Copy email address" onClick={handleCopy}>
       <span className="relative size-5">
-        <HugeiconsIcon
-          icon={Copy01Icon}
-          strokeWidth={2}
-          aria-hidden="true"
-          className={cn(iconClass, copied ? 'scale-50 opacity-0' : 'scale-100 opacity-100')}
-        />
-        <HugeiconsIcon
-          icon={Tick02Icon}
-          strokeWidth={2}
-          aria-hidden="true"
-          className={cn(iconClass, copied ? 'scale-100 opacity-100' : 'scale-50 opacity-0')}
-        />
+        <Icon icon={Copy} className={cn(iconClass, copied ? 'scale-50 opacity-0' : 'scale-100 opacity-100')} />
+        <Icon icon={Check} className={cn(iconClass, copied ? 'scale-100 opacity-100' : 'scale-50 opacity-0')} />
       </span>
     </Button>
   );

@@ -1,6 +1,6 @@
-import { DownloadIcon, GithubIcon, LinkedinIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Download } from 'lucide-react';
 
+import { GithubIcon, Icon, LinkedinIcon } from '@/components/Icon';
 import { site } from '@/data/site';
 
 const externalLinkProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -26,30 +26,33 @@ const Footer = () => {
           <a
             href={site.socials.github}
             {...externalLinkProps}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             GitHub
-            <HugeiconsIcon icon={GithubIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+            <GithubIcon className="size-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
             href={site.socials.linkedin}
             {...externalLinkProps}
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             LinkedIn
-            <HugeiconsIcon icon={LinkedinIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+            <LinkedinIcon className="size-4" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
           <a
             href="/cv.pdf"
             download="Leuri Alonso - Resume.pdf"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             Resume
-            <HugeiconsIcon icon={DownloadIcon} className="size-4" strokeWidth={2} aria-hidden="true" />
+            <Icon icon={Download} className="size-4" />
           </a>
-          <a href="#top" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#top"
+            className="inline-flex min-h-6 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
             Back to top
           </a>
         </nav>

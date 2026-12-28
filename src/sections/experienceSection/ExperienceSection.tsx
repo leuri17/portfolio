@@ -23,7 +23,7 @@ const ExperienceSection = () => {
               <a
                 href="/cv.pdf"
                 download="Leuri Alonso - Resume.pdf"
-                className="text-brand-text underline underline-offset-4 hover:decoration-2"
+                className="inline-flex min-h-6 items-center text-brand-text underline underline-offset-4 hover:decoration-2"
               >
                 Download CV
               </a>

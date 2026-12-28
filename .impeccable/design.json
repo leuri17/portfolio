@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "title": "Design System: Leuri Alonso — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "oklch(0.62 0.19 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 260)",
+          "oklch(0.27 0.113 260)",
+          "oklch(0.39 0.159 260)",
+          "oklch(0.51 0.184 260)",
+          "oklch(0.63 0.189 260)",
+          "oklch(0.75 0.174 260)",
+          "oklch(0.85 0.146 260)",
+          "oklch(0.95 0.104 260)"
+        ]
+      },
+      "brand-text": {
+        "role": "primary",
+        "displayName": "Cobalt Text",
+        "canonical": "oklch(0.72 0.15 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.038 255)",
+          "oklch(0.27 0.09 255)",
+          "oklch(0.39 0.126 255)",
+          "oklch(0.51 0.146 255)",
+          "oklch(0.63 0.15 255)",
+          "oklch(0.75 0.137 255)",
+          "oklch(0.85 0.115 255)",
+          "oklch(0.95 0.082 255)"
+        ]
+      },
+      "brand-rule": {
+        "role": "primary",
+        "displayName": "Cobalt Rule",
+        "canonical": "oklch(0.72 0.15 255 / 55%)"
+      },
+      "on-brand": {
+        "role": "neutral",
+        "displayName": "On Brand",
+        "canonical": "oklch(0.17 0.03 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 262)",
+          "oklch(0.27 0.018 262)",
+          "oklch(0.39 0.025 262)",
+          "oklch(0.51 0.029 262)",
+          "oklch(0.63 0.03 262)",
+          "oklch(0.75 0.027 262)",
+          "oklch(0.85 0.023 262)",
+          "oklch(0.95 0.016 262)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "oklch(0.17 0.004 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 260)",
+          "oklch(0.27 0.002 260)",
+          "oklch(0.39 0.003 260)",
+          "oklch(0.51 0.004 260)",
+          "oklch(0.63 0.004 260)",
+          "oklch(0.75 0.004 260)",
+          "oklch(0.85 0.003 260)",
+          "oklch(0.95 0.002 260)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.94 0.012 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 80)",
+          "oklch(0.27 0.007 80)",
+          "oklch(0.39 0.01 80)",
+          "oklch(0.51 0.012 80)",
+          "oklch(0.63 0.012 80)",
+          "oklch(0.75 0.011 80)",
+          "oklch(0.85 0.009 80)",
+          "oklch(0.95 0.007 80)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate",
+        "canonical": "oklch(0.215 0.005 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 260)",
+          "oklch(0.27 0.003 260)",
+          "oklch(0.39 0.004 260)",
+          "oklch(0.51 0.005 260)",
+          "oklch(0.63 0.005 260)",
+          "oklch(0.75 0.005 260)",
+          "oklch(0.85 0.004 260)",
+          "oklch(0.95 0.003 260)"
+        ]
+      },
+      "plate-ink": {
+        "role": "neutral",
+        "displayName": "Plate Ink",
+        "canonical": "oklch(0.86 0.012 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 80)",
+          "oklch(0.27 0.007 80)",
+          "oklch(0.39 0.01 80)",
+          "oklch(0.51 0.012 80)",
+          "oklch(0.63 0.012 80)",
+          "oklch(0.75 0.011 80)",
+          "oklch(0.85 0.009 80)",
+          "oklch(0.95 0.007 80)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "oklch(0.72 0.014 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 80)",
+          "oklch(0.27 0.008 80)",
+          "oklch(0.39 0.01 80)",
+          "oklch(0.51 0.014 80)",
+          "oklch(0.63 0.014 80)",
+          "oklch(0.75 0.013 80)",
+          "oklch(0.85 0.011 80)",
+          "oklch(0.95 0.008 80)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(0.94 0.012 80 / 13%)"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(0.94 0.012 80 / 28%)"
+      },
+      "surface-tint": {
+        "role": "neutral",
+        "displayName": "Surface Tint",
+        "canonical": "oklch(0.94 0.012 80 / 8.4%)"
+      },
+      "destructive": {
+        "role": "tertiary",
+        "displayName": "Destructive",
+        "canonical": "oklch(0.704 0.191 22.216)",
+        "tonalRamp": [
+          "oklch(0.15 0.048 22.216)",
+          "oklch(0.27 0.114 22.216)",
+          "oklch(0.39 0.16 22.216)",
+          "oklch(0.51 0.185 22.216)",
+          "oklch(0.63 0.19 22.216)",
+          "oklch(0.75 0.175 22.216)",
+          "oklch(0.85 0.147 22.216)",
+          "oklch(0.95 0.104 22.216)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero and the title of a case study." },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The sentence that opens a section and the featured project's title."
+      },
+      "title": { "displayName": "Title", "purpose": "A service, a stack group, a role, a grid card's project name." },
+      "body": { "displayName": "Body", "purpose": "Prose, 16 px by default, capped at 70ch where it is an answer." },
+      "label": { "displayName": "Label", "purpose": "Section labels, meta lines, stack chips and the status strip." }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The one easing curve: hero rise, band reveals, nav bar and cover morph."
+      },
+      {
+        "name": "hero-rise",
+        "value": "400ms",
+        "purpose": "Hero headline words fade and rise 12 px, 40 ms apart, once on load."
+      },
+      {
+        "name": "hero-ping",
+        "value": "600ms",
+        "purpose": "The availability dot's ring pulses three times from 520 ms, then rests."
+      },
+      {
+        "name": "band-reveal",
+        "value": "400ms",
+        "purpose": "One 12 px rise and fade per band, once, when a fifth of it is in view."
+      },
+      { "name": "card-hover", "value": "150ms", "purpose": "Grid card lift 4 px, cover zoom 1.03, arrow nudge 4 px." },
+      {
+        "name": "cover-morph",
+        "value": "300ms",
+        "purpose": "The cover travels from a card to its case study through the View Transitions API."
+      },
+      { "name": "nav-bar", "value": "200ms", "purpose": "The active-section bar travels between nav links." },
+      { "name": "button-press", "value": "120ms", "purpose": "Buttons scale to 0.97 while pressed." },
+      {
+        "name": "header-blur",
+        "value": "200ms",
+        "purpose": "The sticky header gains its blur and hairline after 80 px of scroll."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary action of a band: cobalt fill, dark ink label, 44 px tall.",
+      "html": "<button class='ds-btn-primary' type='button'>Start a project</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 16px; background:oklch(0.62 0.19 260); color:oklch(0.17 0.03 262); border:1px solid transparent; border-radius:0; font-family:Geist,system-ui,sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:background-color 150ms, scale 120ms; } .ds-btn-primary:hover { background:oklch(0.72 0.15 255); } .ds-btn-primary:active { scale:0.97; } .ds-btn-primary:focus-visible { outline:2px solid oklch(0.72 0.15 255); outline-offset:3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The second action of a band: strong-rule border on the surface tint.",
+      "html": "<button class='ds-btn-outline' type='button'>Get in touch</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 16px; background:oklch(0.94 0.012 80 / 8.4%); color:oklch(0.94 0.012 80); border:1px solid oklch(0.94 0.012 80 / 28%); border-radius:0; font-family:Geist,system-ui,sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:background-color 150ms, scale 120ms; } .ds-btn-outline:hover { background:oklch(0.94 0.012 80 / 14%); } .ds-btn-outline:active { scale:0.97; } .ds-btn-outline:focus-visible { outline:2px solid oklch(0.72 0.15 255); outline-offset:3px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A contact field with its label and, when it is invalid, the message under it.",
+      "html": "<label class='ds-label' for='ds-name'>Name</label><input class='ds-input' id='ds-name' type='text' aria-invalid='true' aria-describedby='ds-name-error'><p class='ds-field-error' id='ds-name-error'>Please enter your name.</p>",
+      "css": ".ds-label { display:block; font-family:Geist,system-ui,sans-serif; font-size:14px; font-weight:500; color:oklch(0.94 0.012 80); } .ds-input { display:block; width:100%; height:44px; margin-top:8px; padding:0 12px; background:oklch(0.94 0.012 80 / 8.4%); color:oklch(0.94 0.012 80); border:1px solid oklch(0.94 0.012 80 / 28%); border-radius:0; font-family:Geist,system-ui,sans-serif; font-size:16px; } .ds-input:focus-visible { border-color:oklch(0.72 0.15 255); outline:2px solid oklch(0.72 0.15 255); outline-offset:3px; } .ds-input[aria-invalid='true'] { border-color:oklch(0.704 0.191 22.216); } .ds-field-error { margin:6px 0 0; font-family:Geist,system-ui,sans-serif; font-size:14px; color:oklch(0.704 0.191 22.216); }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A technology name in mono on the surface tint, rendered in pairs so wrapping never leaves one alone.",
+      "html": "<span class='ds-chip'>TypeScript</span> <span class='ds-chip'>Next.js</span>",
+      "css": ".ds-chip { display:inline-flex; align-items:center; height:20px; padding:2px 8px; background:oklch(0.94 0.012 80 / 8.4%); color:oklch(0.94 0.012 80); border:1px solid oklch(0.94 0.012 80 / 28%); border-radius:0; font-family:'Geist Mono',ui-monospace,monospace; font-size:12px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Muted links that turn ink on hover; the active one carries aria-current and a 2 px cobalt bar.",
+      "html": "<nav class='ds-nav'><a href='#work'>Work</a><a href='#services' aria-current='location'>Services</a><a href='#about'>About</a></nav>",
+      "css": ".ds-nav { display:flex; gap:28px; font-family:Geist,system-ui,sans-serif; font-size:14px; } .ds-nav a { position:relative; color:oklch(0.72 0.014 80); text-decoration:none; transition:color 150ms; } .ds-nav a:hover { color:oklch(0.94 0.012 80); } .ds-nav a[aria-current='location'] { color:oklch(0.94 0.012 80); } .ds-nav a[aria-current='location']::after { content:''; position:absolute; left:0; right:0; bottom:-5px; height:2px; background:oklch(0.72 0.15 255); } .ds-nav a:focus-visible { outline:2px solid oklch(0.72 0.15 255); outline-offset:3px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "description": "A cell of the contact sheet: cover, meta line, title, description, chips and link label, with the whole card as one link.",
+      "html": "<article class='ds-card'><div class='ds-card-cover'></div><p class='ds-card-meta'>Own product<br>In progress · 2026</p><h3 class='ds-card-title'><a href='#'>JobHunter</a></h3><p class='ds-card-text'>Local-first desktop app that ranks job listings against your profile.</p><p class='ds-card-link'>Read the case study</p></article>",
+      "css": ".ds-card { position:relative; display:grid; gap:12px; padding:16px 0; color:oklch(0.94 0.012 80); font-family:Geist,system-ui,sans-serif; } .ds-card-cover { aspect-ratio:16/10; background:oklch(0.215 0.005 260); border:1px solid oklch(0.94 0.012 80 / 28%); overflow:hidden; } .ds-card-meta { margin:0; font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; line-height:1.45; color:oklch(0.72 0.014 80); } .ds-card-title { margin:0; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:24px; line-height:0.95; letter-spacing:-0.02em; } .ds-card-title a { color:inherit; text-decoration:none; } .ds-card-title a::after { content:''; position:absolute; inset:0; } .ds-card-text { margin:0; font-size:14px; line-height:1.625; color:oklch(0.72 0.014 80); } .ds-card-link { margin:0; font-size:14px; color:oklch(0.72 0.15 255); text-decoration:underline; text-underline-offset:0.16em; } .ds-card:focus-within { outline:2px solid oklch(0.72 0.15 255); outline-offset:-2px; }"
+    },
+    {
+      "name": "Status Strip",
+      "kind": "custom",
+      "description": "The signature line above the header: local time, availability and what is being built now.",
+      "html": "<div class='ds-strip'><span class='ds-strip-dot'></span><time class='ds-strip-time'>19:47</time><span>Rotterdam</span><span>Open to roles</span><span>Taking freelance projects</span><span>Now: building JobHunter</span></div>",
+      "css": ".ds-strip { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; padding:8px 0; border-bottom:1px solid oklch(0.94 0.012 80 / 28%); font-family:'Geist Mono',ui-monospace,monospace; font-size:13px; line-height:1.45; color:oklch(0.72 0.014 80); } .ds-strip-dot { width:8px; height:8px; border-radius:9999px; background:oklch(0.72 0.15 255); } .ds-strip-time { display:inline-block; width:5ch; font-variant-numeric:tabular-nums; color:oklch(0.94 0.012 80); }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "description": "A native disclosure row: the question is the summary, the answer is capped at 70ch.",
+      "html": "<details class='ds-faq'><summary>Is Leuri available for freelance work?<span class='ds-faq-icon' aria-hidden='true'>+</span></summary><p>Yes. I take freelance projects alongside my role, and I am open to roles as well.</p></details>",
+      "css": ".ds-faq { border-top:1px solid oklch(0.94 0.012 80 / 28%); font-family:Geist,system-ui,sans-serif; } .ds-faq summary { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:16px 0; cursor:pointer; list-style:none; font-size:18px; color:oklch(0.94 0.012 80); } .ds-faq summary::-webkit-details-marker { display:none; } .ds-faq summary:focus-visible { outline:2px solid oklch(0.72 0.15 255); outline-offset:3px; } .ds-faq-icon { color:oklch(0.72 0.014 80); } .ds-faq p { max-width:70ch; margin:0; padding-bottom:16px; font-size:16px; line-height:1.625; color:oklch(0.72 0.014 80); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Contact Sheet",
+    "overview": "The site reads like a photographer's contact sheet: a dark sheet with two ruled edges, a regular tick down both sides, and a frame around every fact. Nothing is a card inside a card. A frame is a hairline rule plus padding, and a section is a run of frames. The ground is a near-black neutral, the ink a warm off-white, and the type carries the page: Instrument Serif for names and titles, Geist for sentences, Geist Mono for data.\n\nOne accent, cobalt, marks information and nothing else: the rule on top of the active frame, links, the status dot, the primary action of a band. There are no shadows, no gradients and no rounded corners. Depth comes from rules and from the single plate tone behind covers and fields.",
+    "keyCharacteristics": [
+      "Hairline rules at one weight separate real groups; nothing is boxed.",
+      "Square corners everywhere; the only circles are 8 px status dots.",
+      "One accent, used sparingly, on well under a tenth of any view.",
+      "Three faces with fixed jobs: display, body, data.",
+      "Quiet motion: one entrance per band, a 300 ms cover morph, nothing over 600 ms, all of it off under prefers-reduced-motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Cobalt marks information, never decoration: the active frame's rule, a link, the status dot, the primary action of a band. Its rarity is the point.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Fill Rule",
+        "body": "Nothing separates by fill. The plate appears only where something is an object, a cover or a field; every other division is a hairline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Only Mono Rule",
+        "body": "Geist Mono carries data — chips, meta lines, the status strip — never prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings and labels are sentence case. No capitals, no tracking, no numbering on section labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Nothing casts a shadow. If an element needs to read as lifted, it does not belong in this system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Rule",
+        "body": "A rounded corner is a defect, except inside an image.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do separate with hairlines at one weight: the strong rule for structure, the quiet rule for the ticks.",
+      "Do keep 44 px controls on a phone and at least 24 px on a standalone text link.",
+      "Do give every control the same 2 px focus outline.",
+      "Do let the accent mark one thing per view.",
+      "Do keep the mono face for data only."
+    ],
+    "donts": [
+      "Don't add a shadow, a gradient or a rounded corner.",
+      "Don't set a label in capitals or track it out, and don't number section labels.",
+      "Don't introduce a second accent; the destructive red is only ever an error state.",
+      "Don't hide server-rendered content behind motion, and don't exceed 600 ms.",
+      "Don't add another icon library; Lucide at stroke 2, drawn square, is the system."
+    ]
+  }
+}
