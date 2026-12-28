@@ -4,6 +4,7 @@ import { site } from '@/data/site';
 import { personId } from '@/lib/structured-data';
 import AboutSection from '@/sections/aboutSection/AboutSection';
 import CallToActionSection from '@/sections/callToActionSection/CallToActionSection';
+import ExperienceSection from '@/sections/experienceSection/ExperienceSection';
 import FaqSection from '@/sections/faqSection/FaqSection';
 import HeroSection from '@/sections/heroSection/HeroSection';
 import ProjectSection from '@/sections/projectSection/ProjectSection';
@@ -56,6 +57,7 @@ export default function Home() {
       <ProjectSection />
       <ServicesSection />
       <AboutSection />
+      <ExperienceSection />
       <TechStackSection />
       <FaqSection />
       <CallToActionSection />
