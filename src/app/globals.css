@@ -309,3 +309,17 @@
     animation: hero-ping 600ms ease-out 520ms 3;
   }
 }
+
+/* Card to case study: the cover is the only element that travels, and it takes 300 ms. */
+::view-transition-group(*.morph) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*.morph),
+  ::view-transition-old(*.morph),
+  ::view-transition-new(*.morph) {
+    animation: none;
+  }
+}

@@ -23,7 +23,7 @@ const ProjectSection = () => {
       <div className="frame">
         <ul className="grid lg:grid-cols-2 lg:gap-x-(--cell-gap)">
           {otherProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard key={project.slug} project={project} shared />
           ))}
         </ul>
       </div>

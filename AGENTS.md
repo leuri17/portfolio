@@ -110,6 +110,7 @@ The site runs on Vercel without `output: 'export'`. Pages are statically prerend
 - Use Tailwind utilities and the theme tokens in `globals.css`. Don't hardcode colors that already exist as tokens.
 - Animations use the `motion` package, imported from `motion/react`. Respect `prefers-reduced-motion` (`useReducedMotion` or `MotionConfig reducedMotion="user"`), animate `transform`/`opacity` only, and keep the page readable with JavaScript disabled. Load-in motion that has to work without JavaScript is CSS keyframes behind `prefers-reduced-motion: no-preference`, never a hidden state in the server HTML.
 - Icons come from Hugeicons (`@hugeicons/react` + `@hugeicons/core-free-icons`). Don't add another icon library.
+- The cover of a project card travels to its case-study page through React's `<ViewTransition>`, which uses the browser's View Transitions API: no dependency, nothing without JavaScript, and off under `prefers-reduced-motion`.
 
 ## Commits
 

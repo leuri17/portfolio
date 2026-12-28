@@ -1,3 +1,5 @@
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import Link from 'next/link';
 
 import { caseStudyLinkLabel } from '@/data/projects';
@@ -13,6 +15,7 @@ const FeaturedProject = ({ project }: { project: Project }) => {
         <div className="py-4 lg:py-8">
           <ProjectCover
             project={project}
+            shared
             sizes="(min-width: 1280px) 671px, (min-width: 1024px) calc((100vw - 130px) * 7 / 12), (min-width: 768px) calc(100vw - 126px), calc(100vw - 74px)"
           />
         </div>
@@ -33,11 +36,13 @@ const FeaturedProject = ({ project }: { project: Project }) => {
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{project.description}</p>
           <ProjectChips tech={project.tech} className="mt-4" />
-          <p
-            aria-hidden="true"
-            className="mt-6 text-brand-text underline decoration-brand-rule underline-offset-[0.16em]"
-          >
-            {caseStudyLinkLabel}
+          <p aria-hidden="true" className="mt-6 flex items-center gap-1.5 text-brand-text">
+            <span className="underline decoration-brand-rule underline-offset-[0.16em]">{caseStudyLinkLabel}</span>
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              strokeWidth={2}
+              className="size-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+            />
           </p>
         </div>
       </article>

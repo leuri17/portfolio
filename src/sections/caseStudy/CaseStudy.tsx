@@ -60,6 +60,7 @@ const CaseStudy = ({ project }: { project: CaseStudyProject }) => {
           <ProjectCover
             project={project}
             priority
+            shared
             sizes="(min-width: 1280px) 1184px, (min-width: 1024px) calc(100vw - 96px), (min-width: 768px) calc(100vw - 124px), calc(100vw - 72px)"
           />
         </div>
