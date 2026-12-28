@@ -27,6 +27,10 @@ export const site: Site = {
     github: 'https://github.com/leuri17',
     linkedin: 'https://linkedin.com/in/leuri17',
   },
+  portrait: {
+    src: '/portrait.webp',
+    alt: 'Head-and-shoulders portrait of Leuri Alonso against a light grey background.',
+  },
 };
 
 export const availabilityLine = `${site.availability.roles} · ${site.availability.freelance}`;
