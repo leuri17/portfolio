@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  poweredByHeader: false,
   // Keeps AGENTS.md hand-written and stops agent-run builds from halting on upgrade prompts.
   agentRules: false,
   images: {
