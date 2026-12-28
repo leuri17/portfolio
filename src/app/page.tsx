@@ -1,5 +1,6 @@
 import AboutSection from '@/sections/aboutSection/AboutSection';
 import CallToActionSection from '@/sections/callToActionSection/CallToActionSection';
+import FaqSection from '@/sections/faqSection/FaqSection';
 import HeroSection from '@/sections/heroSection/HeroSection';
 import ProjectSection from '@/sections/projectSection/ProjectSection';
 import ServicesSection from '@/sections/servicesSection/ServicesSection';
@@ -13,6 +14,7 @@ export default function Home() {
       <ServicesSection />
       <AboutSection />
       <TechStackSection />
+      <FaqSection />
       <CallToActionSection />
     </>
   );
