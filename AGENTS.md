@@ -2,7 +2,7 @@
 
 Personal portfolio of Leuri Alonso, live at [leurialonso.dev](https://leurialonso.dev).
 
-- **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (`base-maia` style, Base UI primitives, Hugeicons) · Motion · pnpm.
+- **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (`base-maia` style, Base UI primitives, Lucide) · Motion · pnpm.
 - **Hosting:** Vercel. `main` deploys to production. Every other pushed branch gets a preview deployment.
 - **Platform:** no static export. Pages are statically prerendered and served by Vercel; server features (Route Handlers, Server Actions, image optimisation) are allowed.
 
@@ -10,17 +10,18 @@ Personal portfolio of Leuri Alonso, live at [leurialonso.dev](https://leurialons
 
 There is no `codemap.md` yet. The layout is small enough to describe here:
 
-| Path                 | What lives there                                                                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/`           | `layout.tsx` (root layout, metadata, fonts, Analytics), `page.tsx` (composes sections), `globals.css` (Tailwind + theme tokens).                     |
-| `src/sections/`      | One folder per page section (`heroSection/`, `aboutSection/`, `experienceSection/`, `projectSection/`, `techStackSection/`, `callToActionSection/`). |
-| `src/components/ui/` | shadcn/ui primitives (lowercase files).                                                                                                              |
-| `src/components/`    | Other shared components (`layout/` for Header/Navbar/Footer).                                                                                        |
-| `src/data/`          | Content as typed arrays: `projects.ts`, `experience.ts`, `techStack.ts`.                                                                             |
-| `src/types/`         | Types for the data files.                                                                                                                            |
-| `src/lib/utils.ts`   | `cn()` helper.                                                                                                                                       |
-| `public/`            | Images (project screenshots, preview).                                                                                                               |
-| `docs/`              | Planning docs.                                                                                                                                       |
+| Path                 | What lives there                                                                                                                                                                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`           | Routes and the root layout: `layout.tsx` (shell, metadata, fonts, Analytics), `page.tsx` (composes the home sections), `globals.css` (Tailwind + theme tokens), `work/[slug]/`, `api/contact/`, `llms.txt/`, and the generated `sitemap.ts`, `robots.ts`, `manifest.ts`, icons and Open Graph image. |
+| `src/sections/`      | One camelCase folder per page section, each with a PascalCase component; `caseStudy/` renders `/work/[slug]`.                                                                                                                                                                                        |
+| `src/components/ui/` | shadcn/ui primitives (lowercase files), added through the CLI only.                                                                                                                                                                                                                                  |
+| `src/components/`    | Shared components: `layout/` (Header, Navbar, MobileMenu, StatusStrip, Footer, BrandMark), `motion/` (MotionProvider, Reveal) and `Icon.tsx`.                                                                                                                                                        |
+| `src/data/`          | Content as typed exports, one file per subject.                                                                                                                                                                                                                                                      |
+| `src/types/`         | Types for the data files.                                                                                                                                                                                                                                                                            |
+| `src/lib/`           | Helpers: `utils.ts` (`cn()`, `copyEmail`), `text.ts`, `structured-data.ts`.                                                                                                                                                                                                                          |
+| `scripts/`           | `covers.mts`, which regenerates the project covers (`pnpm covers`).                                                                                                                                                                                                                                  |
+| `public/`            | Files served as they are: images, icons, `cv.pdf`.                                                                                                                                                                                                                                                   |
+| `docs/`              | Planning docs.                                                                                                                                                                                                                                                                                       |
 
 Conventions: components are PascalCase files with named exports, section folders are camelCase, imports use the `@/` alias, and content changes go in `src/data/` rather than hardcoded in JSX.
 
